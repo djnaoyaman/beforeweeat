@@ -44,33 +44,35 @@ export const newsEntries = validateNews(JSON.parse(fs.readFileSync(new URL('data
 const time = date => '<time datetime="'+date+'">'+date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,m,d)=>y+'年'+Number(m)+'月'+Number(d)+'日')+'</time>';
 const newsList = (entries, preview) => {
   if (!entries.length) return '<p class="bwe-news__empty">確認できたニュースやイベントを、こちらで紹介します。</p>';
-  const heading = preview ? 'h3' : 'h2';
+  if (preview) return '<ul class="bwe-news__list">'+entries.map(({id,type,publishedOn,eventDate,verifiedOn,title})=>
+    '<li><p class="bwe-news__meta"><strong>'+(type==='event'?'イベント':'ニュース')+'</strong> '+time(eventDate||publishedOn||verifiedOn)+'</p>'+
+    '<h3><a class="bwe-news__item-link" href="news.html#news-'+id+'">'+escape(title)+'<span aria-hidden="true">＋</span></a></h3></li>').join('')+'</ul>';
+  const heading = 'h2';
   return '<ul class="bwe-news__list">'+entries.map(({id,type,verifiedOn,publishedOn,eventDate,title,summary,source,url}) =>
     '<li'+(preview?'':' id="news-'+id+'"')+'><p class="bwe-news__meta"><strong>'+ (type==='event'?'イベント':'ニュース')+'</strong>'+
     (publishedOn?' <span>発表 '+time(publishedOn)+'</span>':'')+(eventDate?' <span>開催 '+time(eventDate)+'</span>':'')+
     ' <span>確認 '+time(verifiedOn)+'</span></p><'+heading+'>'+escape(title)+'</'+heading+'><p>'+escape(summary)+'</p>'+
     '<a class="bwe-news__source" href="'+escape(url)+'">'+escape(source)+'の公式情報を読む</a></li>').join('')+'</ul>';
 };
-export const newsAssets = '<link rel="stylesheet" href="news.css"><script src="site-update.js" defer></script>';
+export const newsAssets = '<link rel="stylesheet" href="news.css?v=editorial-20261204"><script src="site-update.js" defer></script>';
 const siteUpdateMarkup = '<p class="bwe-news__updated" data-site-updated hidden>サイト最終更新：<time></time></p>';
-export const newsPreview = '<section class="bwe-news bwe-news--preview" id="news" aria-labelledby="bwe-news-heading"><h2 id="bwe-news-heading">News<span>食卓につながるニュース</span></h2>'+siteUpdateMarkup+newsList(newsEntries.slice(0,3),true)+'<p class="bwe-news__actions"><a href="news.html">ニュース・イベント一覧へ</a></p></section>';
-
+export const newsPreview = '<section class="bwe-news bwe-news--preview" id="news" aria-labelledby="bwe-news-heading"><div class="bwe-news__intro-copy"><p class="bwe-news__kicker" lang="en">NEWS &amp; EVENTS</p><h2 id="bwe-news-heading">食卓のたより。</h2><p class="bwe-news__intro">動物のくらしや、食べものが届くまで。今日の食卓につながる動きを拾います。</p></div><div class="bwe-news__main">'+newsList(newsEntries.slice(0,3),true)+'<p class="bwe-news__actions"><a href="news.html">ニュース・イベント一覧へ<span aria-hidden="true">＋</span></a></p>'+siteUpdateMarkup+'</div></section>';
 
 export function decorateNewsHome(html) {
-  const previewPattern = /<section class="bwe-news bwe-news--preview" id="news"[^>]*>[\s\S]*?<\/section>/;
-  const routes = '<section class="first-routes"';
+  const previewPattern = /<section class="bwe-news bwe-news--preview" id="news"[^>]*>[\s\S]*?<\/section>\n?/;
+  const oldAssets = /<link rel="stylesheet" href="news\.css(?:\?[^"]*)?"><script src="site-update\.js" defer><\/script>/;
+  const closing = '<section class="closing"';
   const school = '<div class="school-entry">';
   const menu = '動きをひかえめにする</button>';
   const link = '<a href="news.html">News</a>';
-  if (!html.includes('</head>') || !html.includes(routes) || !html.includes(school) || !html.includes(menu)) throw new Error('News homepage anchors changed; inspect before publishing');
-  if (!html.includes(newsAssets)) html = html.replace('</head>', newsAssets + '</head>');
-  if (!html.includes(school+link)) html = html.replace(school, school+link);
-  // The first motion toggle is in the main menu; the footer has a second toggle.
+  if (!html.includes('</head>') || !html.includes(closing) || !html.includes(school) || !html.includes(menu)) throw new Error('News homepage anchors changed; inspect before publishing');
+  html = oldAssets.test(html) ? html.replace(oldAssets, newsAssets) : html.replace('</head>', newsAssets+'</head>');
+  html = html.replace(school+link, school);
   if (!html.includes(menu+link)) html = html.replace(menu, menu+link);
-  return previewPattern.test(html) ? html.replace(previewPattern, () => newsPreview) : html.replace(routes, () => newsPreview+'\n'+routes);
+  return html.replace(previewPattern,'').replace(closing, () => newsPreview+'\n'+closing);
 }
 
 export function renderNewsPage({meta,write}) {
   const title = 'News｜Before We Eat';
-  write('news.html','<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title>'+meta(title,newsDescription,'news.html')+newsAssets+'</head><body class="bwe-news-page"><header class="bwe-news-page__nav"><a href="./"><img src="logo.webp" alt="Before We Eat トップへ" width="2172" height="724"></a><nav aria-label="サイト案内"><a href="./">トップ</a><a href="start.html">すべての目次</a><a href="news.html" aria-current="page">News</a></nav></header><main class="bwe-news"><h1>News<span>食卓につながるニュース</span></h1><p>'+newsDescription+'</p>'+siteUpdateMarkup+newsList(newsEntries,false)+'<p class="bwe-news__actions"><a href="./">トップへ戻る</a></p></main></body></html>\n');
+  write('news.html','<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+title+'</title>'+meta(title,newsDescription,'news.html')+'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;600&amp;family=Noto+Serif+JP:wght@600&amp;display=swap" rel="stylesheet">'+newsAssets+'</head><body class="bwe-news-page"><header class="bwe-news-page__nav"><a href="./"><img src="logo.webp" alt="Before We Eat トップへ" width="2172" height="724"></a><nav aria-label="サイト案内"><a href="./">トップ</a><a href="start.html">すべての目次</a><a href="news.html" aria-current="page">News</a></nav></header><main class="bwe-news bwe-news--archive"><p class="bwe-news__kicker" lang="en">NEWS &amp; EVENTS</p><h1>食卓のたより。</h1><p class="bwe-news__intro">'+newsDescription+'</p>'+siteUpdateMarkup+newsList(newsEntries,false)+'<p class="bwe-news__actions"><a href="./">トップへ戻る</a></p></main></body></html>\n');
 }
