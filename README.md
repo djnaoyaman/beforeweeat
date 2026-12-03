@@ -15,7 +15,7 @@ node verify.mjs
 
 `verify.mjs` はPDFのページ数・本文・リンクも検査します。初回は `python -m pip install -r worksheet-requirements.txt` で既存のPDF依存関係を用意してください。
 
-生成先は `dist/` です。公開対象の一覧は `publication.mjs` と `novel.mjs` の原稿データから導きます。既存のトップ1ページと記事・目次86ページに、小説特集の入口1ページと本文22ページを加えた計110 URLです。404ページと旧URL `top.html` の転送ページは別に生成します。
+生成先は `dist/` です。公開対象の一覧は `publication.mjs` ・`novel.mjs`・`news.mjs` の原稿データから導きます。既存のトップ1ページと記事・目次86ページに、小説特集の入口1ページと本文22ページおよび News 1ページを加えた計111 URLです。404ページと旧URL `top.html` の転送ページは別に生成します。
 
 `verify.mjs` は公開一覧、サイトマップ、メタデータ、内部リンク、別ページを含むアンカー、36皿の材料・工程・画像、30皿の固定URL、79件の記録、写真表示前の構造と3件の個別注意、検索の回帰例を確認します。成功時は `status: passed` を出力します。これは静的検査の結果で、実機や本番画面の確認とは分けて記録します。
 
@@ -46,3 +46,15 @@ node verify.mjs
 教材3種と7日記録の固定PDFを同梱しています。通常の `node build.mjs` は検証済みPDFをコピーするだけなので、Pythonは不要です。
 
 教材シートの本文を変えたときは、Noto CJKフォントを用意し、`python -m pip install -r worksheet-requirements.txt`、`python generate-worksheets.py`、`node build.mjs` の順で再生成します。各PDFは1ページのA4であることを生成スクリプトが検査します。公開前に4枚を描画し、文字・図・書き込み欄を目視確認してください。PDFでは難しい語をかなに置き換え、ウェブではふりがなを表示します。
+
+
+## News の更新
+
+`data/news.json` が原稿台帳です。公的機関・主催者の該当ページを確認し、掲載価値があるときだけ新しい項目を追加します。知り得た内容を日本語で短く紹介し、外部記事の本文や画像は転載しません。発表日・開催日・確認日は別に記録し、不明な発表日・開催日は省略します。
+
+- 形式: `{id,type,verifiedOn,publishedOn?,eventDate?,title,summary,source,url}` の配列
+- `id` は固有の英小文字・数字・ハイフン、`type` は `news` または `event`、日付は `YYYY-MM-DD`
+- `title` と `summary` は日本語、`source` は公式の発表元、`url` は該当する HTTPS の公式情報
+- トップに最新3件、`news.html` に全件を静的出力。同じURLは新規追加せず、必要なら既存項目を訂正します。
+- `node build.mjs && node verify.mjs && node sync-news.mjs` を実行し、今回変わった公開ファイルだけをデプロイします。同期は公開中のトップの News 部分だけを置き換え、未関連の手修正を上書きしません。新しい掲載や訂正がない日は再デプロイしません。
+- サイト最終更新は、公開中の `index.html` の HTTP `Last-Modified` を日本時間で表示します。ヘッダーを確認できない場合は表示せず、閲覧時刻を代用しません。

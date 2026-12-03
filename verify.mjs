@@ -7,6 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {publicationManifest, publicationRows, recipeSlugs, siteBase, legacyRedirectFiles} from './publication.mjs';
 import {novelManifest, novelScenes} from './novel.mjs';
+import {newsManifest, newsEntries} from './news.mjs';
 import {plateRecipes} from './plate-recipes.mjs';
 import {fieldGroups} from './field-archive.mjs';
 import {recipes, species} from './edition.mjs';
@@ -67,17 +68,29 @@ const compactText = value => value.replace(/\s+/g, '');
 const hidden = tag => [tag, ...tag.ancestors].some(parent => Object.hasOwn(parent.attrs, 'hidden') || parent.attrs['aria-hidden'] === 'true');
 
 const files = fs.readdirSync(folder, {recursive: true}).filter(file => fs.statSync(path.join(folder, file)).isFile());
-const completeManifest = [...publicationManifest, ...novelManifest];
+const completeManifest = [...publicationManifest, ...novelManifest, ...newsManifest];
 const expectedFiles = publicationManifest.map(page => page.file);
 check(expectedFiles.length === 87, 'Keep the 87 established canonical pages');
 check(legacyRedirectFiles.length === 1 && legacyRedirectFiles[0] === 'top.html', 'Declare the existing top.html redirect explicitly');
-const allowedHtml = [...expectedFiles, ...novelManifest.map(page => page.file), '404.html', ...legacyRedirectFiles];
+const allowedHtml = [...expectedFiles, ...novelManifest.map(page => page.file), ...newsManifest.map(page => page.file), '404.html', ...legacyRedirectFiles];
 const actualPages = files.filter(file => file.endsWith('.html'));
 check(new Set(allowedHtml).size === allowedHtml.length && actualPages.length === allowedHtml.length && allowedHtml.every(file => actualPages.includes(file)),
-  'Generated HTML must contain the 87 established pages, the complete novel, 404.html and the declared legacy redirect');
+  'Generated HTML must contain the 87 established pages, the complete novel, News, 404.html and the declared legacy redirect');
 const docs = new Map(files.filter(file => file.endsWith('.html')).map(file =>
   [file, inspectHtml(fs.readFileSync(path.join(folder, file), 'utf8'))]
 ));
+for (const file of ['index.html','news.html']) {
+  const doc = docs.get(file);
+  check(Boolean(doc?.tags.some(tag => tag.name === 'p' && Object.hasOwn(tag.attrs, 'data-site-updated'))), file + ': site update placeholder missing');
+  check(Boolean(doc?.tags.some(tag => tag.name === 'script' && tag.attrs.src === 'site-update.js')), file + ': timestamp handler missing');
+}
+check(Boolean(docs.get('index.html')?.tags.some(tag => tag.name === 'a' && tag.attrs.href === 'news.html')), 'Home must link to News');
+for (const entry of newsEntries) {
+  const doc = docs.get('news.html');
+  const item = doc?.tags.find(tag => tag.attrs.id === 'news-' + entry.id);
+  check(Boolean(item && membersOf(doc,item).some(tag => tag.name === 'a' && tag.attrs.href === entry.url)), 'News source link missing: ' + entry.id);
+  check(Boolean(item && membersOf(doc,item).some(tag => tag.name === 'time' && tag.attrs.datetime === entry.verifiedOn)), 'News verification date missing: ' + entry.id);
+}
 const sitemap = fs.readFileSync(path.join(folder, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => decode(match[1]));
 check(sitemapUrls.length === completeManifest.length && new Set(sitemapUrls).size === sitemapUrls.length &&

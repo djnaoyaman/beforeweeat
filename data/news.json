@@ -1,0 +1,33 @@
+[
+  {
+    "id": "eat-what-you-order-2026-11-26",
+    "type": "news",
+    "verifiedOn": "2026-12-04",
+    "publishedOn": "2026-11-26",
+    "title": "年末年始の外食、まず食べきれる量から",
+    "summary": "12月1日から1月31日まで、外食の食品ロスを減らす全国キャンペーンが行われます。少なめに頼んで足りなければ追加する。残ったときは、持ち帰れる料理かお店に相談しましょう。",
+    "source": "農林水産省・環境省・消費者庁",
+    "url": "https://www.maff.go.jp/j/press/shokuhin/recycle/261126.html"
+  },
+  {
+    "id": "sumida-food-drive-2026-12-05",
+    "type": "event",
+    "verifiedOn": "2026-12-04",
+    "publishedOn": "2026-11-26",
+    "eventDate": "2026-12-05",
+    "title": "12月5日、東京・墨田区で食品を持ち寄る日",
+    "summary": "業平公園で9時から14時まで、家庭で使う予定のない食品を集め、フードバンクなどにつなぎます。持ち込む前に、区の案内で品目と賞味期限の条件を確認してください。",
+    "source": "墨田区",
+    "url": "https://www.city.sumida.lg.jp/kurashi/gomi_recycle/3r_torikumi/3r_jissen/fd_schedule.html"
+  },
+  {
+    "id": "farm-animal-welfare-monitoring-2026-11-26",
+    "type": "news",
+    "verifiedOn": "2026-12-04",
+    "publishedOn": "2026-11-26",
+    "title": "家畜の暮らしをどう確かめるか、農林水産省が取組を整理",
+    "summary": "農林水産省の審議会資料は、家畜の飼い方に関する指針の項目ごとに目標を設け、定期調査で進み具合を確かめる取組を紹介しています。目標は、個々の商品や農場で達成されたことを示すものではありません。",
+    "source": "農林水産省・畜産部会資料",
+    "url": "https://www.maff.go.jp/j/council/seisaku/tikusan/attach/pdf/261126-6.pdf"
+  }
+]
