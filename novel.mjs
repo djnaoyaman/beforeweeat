@@ -18,9 +18,9 @@ export const novelManifest = [
 ];
 export const novelCatalogItem = {
   title:'人数分',
-  label:'特集小説・犬山静',
+  label:'特集小説・犬井静',
   url:'ninzuubun/',
-  text:'小説 物語 犬山静 人数分 食堂 料理教室 ディベート 動物 食べる 食べない 豆 子ども 名簿 画面の外 十枚 長靴 小さい鍋 湯気 片づけ 次の注文',
+  text:'小説 物語 犬井静 人数分 食堂 料理教室 ディベート 動物 食べる 食べない 豆 子ども 名簿 画面の外 十枚 長靴 小さい鍋 湯気 片づけ 次の注文',
   teaser:'「食べないで帰る子がいても、いいんですね」。食堂を舞台に、食べる喜びと迷いを描く全八章。'
 };
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -50,27 +50,27 @@ const alts = {
   'one-bean':'子どもの小さな器へ、白いんげん豆一粒と少しの煮汁をよそう匙。'
 };
 const navigation = novelScenes.map(({id,chapter,title,label}) => ({id,chapter,title,label}));
-const bookDescription = '犬山静の小説『人数分』。食堂の主人が開く料理教室をめぐり、食べる喜びと迷いを描く全八章。';
+const bookDescription = '犬井静の小説『人数分』。食堂の主人が開く料理教室をめぐり、食べる喜びと迷いを描く全八章。';
 const fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">';
 function head(title, description, url, scene) {
   const structured = scene ? {
     '@context':'https://schema.org', '@type':'Chapter', name:scene.chapter + '　' + scene.title,
     alternativeHeadline:scene.label, position:scene.chapter_number, url, inLanguage:'ja',
-    author:{'@type':'Person',name:'犬山静'}, image:coverUrl,
+    author:{'@type':'Person',name:'犬井静'}, image:coverUrl,
     isPartOf:{'@type':'Book','@id':bookUrl+'#book',name:'人数分',url:bookUrl}
   } : {
     '@context':'https://schema.org', '@type':'Book', '@id':bookUrl+'#book', name:'人数分',
-    author:{'@type':'Person',name:'犬山静'}, inLanguage:'ja', genre:'小説', url:bookUrl, image:coverUrl,
+    author:{'@type':'Person',name:'犬井静'}, inLanguage:'ja', genre:'小説', url:bookUrl, image:coverUrl,
     description:bookDescription
   };
   return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>' + esc(title) + '</title><meta name="description" content="' + esc(description) + '">'
-    + '<meta name="robots" content="index,follow"><meta name="author" content="犬山静"><meta name="theme-color" content="#f4f2e9">'
+    + '<meta name="robots" content="index,follow"><meta name="author" content="犬井静"><meta name="theme-color" content="#f4f2e9">'
     + '<link rel="canonical" href="' + esc(url) + '"><link rel="icon" href="../icon.svg?v=3" type="image/svg+xml">'
     + '<meta property="og:type" content="' + (scene?'article':'book') + '"><meta property="og:site_name" content="Before We Eat">'
     + '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(description) + '">'
     + '<meta property="og:url" content="' + esc(url) + '"><meta property="og:image" content="' + coverUrl + '">'
-    + '<meta property="og:image:alt" content="人数分　犬山静。さまざまな器が並ぶ食卓を描いた表紙。">'
+    + '<meta property="og:image:alt" content="人数分　犬井静。さまざまな器が並ぶ食卓を描いた表紙。">'
     + '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + esc(title) + '">'
     + '<meta name="twitter:description" content="' + esc(description) + '"><meta name="twitter:image" content="' + coverUrl + '">'
     + fonts + '<link rel="stylesheet" href="../novel-reader.css?v=1"><script src="../novel-reader.js?v=1" defer></script>'
@@ -98,7 +98,7 @@ function dialog(currentId='') {
     + '<p class="n-dialog-top"><a href="./">表紙と前口上へ</a></p>' + toc(currentId,true) + '</dialog>';
 }
 function footer() {
-  return '<footer class="n-site-footer"><p><a href="../">Before We Eat</a> · 特集小説『人数分』</p><p>犬山静</p>'
+  return '<footer class="n-site-footer"><p><a href="../">Before We Eat</a> · 特集小説『人数分』</p><p>犬井静</p>'
     + '<a href="../mina.html">編者 MINA</a></footer>';
 }
 function scripts() {
@@ -114,17 +114,17 @@ function preface() {
   const lines = fs.readFileSync(path.join(project, 'novel-preface.txt'),'utf8').trimEnd().split(/\r?\n/);
   const title = lines.shift();
   while(lines[0]==='')lines.shift();
-  if(lines.at(-1)==='犬山静')lines.pop();
+  if(lines.at(-1)==='犬井静')lines.pop();
   while(lines.at(-1)==='')lines.pop();
   return '<section class="n-preface" id="preface" aria-labelledby="preface-title"><div class="n-section-label">前口上</div>'
     + '<h2 id="preface-title">' + esc(title) + '</h2>' + paragraphs(lines)
-    + '<p class="n-signature">犬山静</p><a class="n-text-link" href="morning.html">第一章から読む</a></section>';
+    + '<p class="n-signature">犬井静</p><a class="n-text-link" href="morning.html">第一章から読む</a></section>';
 }
 function landing() {
-  return head('人数分｜犬山静｜Before We Eat',bookDescription,bookUrl)
+  return head('人数分｜犬井静｜Before We Eat',bookDescription,bookUrl)
     + '<body class="novel-page n-landing">' + header(true) + '<main id="main" class="n-landing-main">'
-    + '<section class="n-book-intro" aria-labelledby="book-title"><figure class="n-book-cover"><img src="../novel-assets/cover.webp" width="1024" height="1536" alt="人数分　犬山静。いくつもの器が並ぶ食卓で、小さな椀へ料理をよそう手を描いた表紙。" fetchpriority="high"></figure>'
-    + '<div class="n-intro-copy"><p class="n-kicker">特集小説</p><h1 id="book-title">人数分</h1><p class="n-intro-author">犬山静</p>'
+    + '<section class="n-book-intro" aria-labelledby="book-title"><figure class="n-book-cover"><img src="../novel-assets/cover.webp" width="1024" height="1536" alt="人数分　犬井静。いくつもの器が並ぶ食卓で、小さな椀へ料理をよそう手を描いた表紙。" fetchpriority="high"></figure>'
+    + '<div class="n-intro-copy"><p class="n-kicker">特集小説</p><h1 id="book-title">人数分</h1><p class="n-intro-author">犬井静</p>'
     + '<p class="n-opening-quote">「食べないで帰る子がいても、<br class="n-wide-break">いいんですね」</p>'
     + '<p class="n-intro-description">料理教室を開くことになった、<br>ある食堂の主人の物語。</p>'
     + '<p class="n-book-length">全八章</p><div class="n-intro-links"><a class="n-primary" href="morning.html">第一章から読む</a>'
@@ -137,8 +137,8 @@ function scenePage(scene,index) {
   const chapter = novelChapters.find(c => c.number===scene.chapter_number);
   const within = chapter.scenes.findIndex(s => s.id===scene.id)+1;
   const previous = novelScenes[index-1], next=novelScenes[index+1];
-  const title = scene.chapter + ' ' + scene.title + ' — ' + scene.label + '｜人数分・犬山静｜Before We Eat';
-  const description = '小説『人数分』犬山静。' + scene.chapter + '「' + scene.title + '」の「' + scene.label + '」。';
+  const title = scene.chapter + ' ' + scene.title + ' — ' + scene.label + '｜人数分・犬井静｜Before We Eat';
+  const description = '小説『人数分』犬井静。' + scene.chapter + '「' + scene.title + '」の「' + scene.label + '」。';
   let ending = '';
   if(next){
     const crossChapter = next.chapter_number!==scene.chapter_number;
@@ -150,7 +150,7 @@ function scenePage(scene,index) {
     + '<body class="novel-page n-reader" data-scene="' + scene.id + '">' + header(false)
     + '<main class="n-reader-shell" id="main"><aside class="n-scene-aside" aria-label="作品と挿絵">'
     + '<img class="n-scene-image" src="../novel-assets/' + scene.id + '.webp" width="1536" height="1024" alt="' + esc(alts[scene.id]) + '" fetchpriority="high">'
-    + '<div class="n-book-heading"><p class="n-kicker">小説</p><a class="n-book-title" href="./">人数分</a><p class="n-author">犬山静</p></div>'
+    + '<div class="n-book-heading"><p class="n-kicker">小説</p><a class="n-book-title" href="./">人数分</a><p class="n-author">犬井静</p></div>'
     + '<a class="n-aside-toc" href="index.html#contents">全八章の目次</a>'
     + '<p class="n-reading-position">' + esc(scene.chapter) + '<span>' + within + ' / ' + chapter.scenes.length + '</span></p></aside>'
     + '<article class="n-reading-column" aria-labelledby="chapter-heading"><header class="n-scene-heading"><div class="n-chapter-row">'
@@ -176,7 +176,7 @@ export function novelBanner(){
   return '<section class="novel-feature" aria-labelledby="novel-feature-title"><figure><a href="ninzuubun/" tabindex="-1" aria-hidden="true">'
     + '<img src="novel-assets/cover.webp" width="1024" height="1536" alt="" loading="lazy"></a></figure>'
     + '<div class="novel-feature-copy"><p class="novel-feature-kicker">特集小説 · 全八章</p><h2 id="novel-feature-title">人数分</h2>'
-    + '<p class="novel-feature-author">犬山静</p><p class="novel-feature-quote">「食べないで帰る子がいても、いいんですね」</p>'
+    + '<p class="novel-feature-author">犬井静</p><p class="novel-feature-quote">「食べないで帰る子がいても、いいんですね」</p>'
     + '<a class="novel-feature-link" href="ninzuubun/">表紙を開いて読む</a></div></section>';
 }
 export function renderNovel({dist=new URL('dist/', import.meta.url),write,allowMissingAssets=false}={}){

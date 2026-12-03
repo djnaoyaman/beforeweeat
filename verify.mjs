@@ -175,7 +175,7 @@ for (const [index, scene] of novelScenes.entries()) {
     const body = membersOf(doc, prose).filter(tag => tag.name === 'p').map(tag => tagText(doc, tag)).join('');
     check(compactText(body) === compactText(scene.paragraphs.join('')), file + ': manuscript changed or incomplete');
   }
-  check(doc.tags.some(tag => tag.name === 'meta' && tag.attrs.name === 'author' && tag.attrs.content === '犬山静'),
+  check(doc.tags.some(tag => tag.name === 'meta' && tag.attrs.name === 'author' && tag.attrs.content === '犬井静'),
     file + ': byline mismatch');
   const next = novelScenes[index + 1];
   if (next) check(doc.tags.some(tag => tag.name === 'a' && tag.attrs.href === next.id + '.html'),
