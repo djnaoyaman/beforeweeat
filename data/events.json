@@ -1,0 +1,175 @@
+{
+  "verifiedOn": "2026-12-04",
+  "items": [
+    {
+      "id": "sumida-food-drive-2026-12",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "東京都 墨田区",
+      "title": "公園に、使いきれない食品を持ち寄る",
+      "description": "家で出番のない食品を、フードバンクなどへつなぐ回収会。会場は日によって異なります。",
+      "eligibility": "家庭の未開封・常温保存できる食品。賞味期限まで1か月以上。生鮮品・酒類は不可。",
+      "registration": "当日、会場へ持参",
+      "official": [
+        {
+          "name": "墨田区",
+          "url": "https://www.city.sumida.lg.jp/kurashi/gomi_recycle/3r_torikumi/3r_jissen/fd_schedule.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2026-12-05",
+          "start": "09:00",
+          "end": "14:00",
+          "venue": "業平公園（業平2-3-2）"
+        },
+        {
+          "date": "2026-12-12",
+          "start": "09:00",
+          "end": "14:00",
+          "venue": "八広公園（八広5-10-14）"
+        }
+      ]
+    },
+    {
+      "id": "hiratsuka-food-drive-2026-12-09",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "神奈川県 平塚市",
+      "title": "平塚市役所で、フードバンク湘南へ",
+      "description": "集めた食品はフードバンク湘南を通じて、食の支援が必要な人に届けられます。",
+      "eligibility": "賞味期限が記載され、期限まで2か月以上ある、未開封で常温保存できる食品。",
+      "registration": "申込不要。直接会場へ",
+      "official": [
+        {
+          "name": "平塚市",
+          "url": "https://www.city.hiratsuka.kanagawa.jp/events/page-e_00493.html"
+        },
+        {
+          "name": "フードバンク湘南",
+          "url": "https://foodbank-shonan.com/9177"
+        }
+      ],
+      "times": [
+        {
+          "date": "2026-12-09",
+          "start": "10:00",
+          "end": "13:00",
+          "venue": "平塚市役所本館1階 多目的スペース（浅間町9-1）"
+        }
+      ]
+    },
+    {
+      "id": "kumamoto-food-drive-2026-12",
+      "region": "kyushu",
+      "category": "food-drive",
+      "place": "熊本県 熊本市",
+      "title": "熊本で、子ども食堂につながる食品寄付",
+      "description": "九州農政局が2日間、家庭の未利用食品を受け付けます。県内のフードバンク団体を通じて、子ども食堂などの支援につながります。",
+      "eligibility": "一般参加可。常温・未開封・包装に破損がない食品で、賞味期限まで2か月以上。白米は精米後2か月以内。",
+      "registration": "時間内に会場で受付",
+      "official": [
+        {
+          "name": "九州農政局",
+          "url": "https://www.maff.go.jp/kyusyu/press/seikatsu/261109_1.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2026-12-09",
+          "start": "14:00",
+          "end": "16:00",
+          "venue": "熊本地方合同庁舎 A棟1階 消費者の部屋（西区春日2-10-1）"
+        },
+        {
+          "date": "2026-12-10",
+          "start": "14:00",
+          "end": "16:00",
+          "venue": "熊本地方合同庁舎 A棟1階 消費者の部屋（西区春日2-10-1）"
+        }
+      ]
+    },
+    {
+      "id": "chino-farm-tour-2026-12-20",
+      "region": "chubu",
+      "category": "visit",
+      "place": "長野県 茅野市",
+      "title": "茅野で、農家の仕事場と暮らしを見に行く",
+      "description": "農家の仕事場と生活風景を訪ねるツアー。昼食付きで、畑の仕事が毎日の暮らしとどうつながるかを知る一日です。",
+      "eligibility": "定員20人。参加費1,800円（昼食代）。集合場所までの交通費は参加者負担。",
+      "registration": "要予約。定員に達し次第、受付終了。締切",
+      "official": [
+        {
+          "name": "茅野市",
+          "url": "https://www.city.chino.lg.jp/site/farmer/farmertour.html"
+        },
+        {
+          "name": "茅野市のチラシ（PDF）",
+          "url": "https://www.city.chino.lg.jp/uploaded/attachment/44331.pdf"
+        }
+      ],
+      "times": [
+        {
+          "date": "2026-12-20",
+          "start": "10:00",
+          "end": "16:30",
+          "venue": "茅野市役所に9:50集合（塚原2-6-1）。見学先は市内の農場・農家宅"
+        }
+      ],
+      "registrationStatus": "reservation",
+      "deadline": {
+        "date": "2026-12-14"
+      }
+    },
+    {
+      "id": "kyoto-dairy-class-2026-12-19",
+      "region": "kinki",
+      "category": "learn",
+      "place": "京都府 京都市",
+      "title": "模型の牛で搾乳を学ぶ親子教室",
+      "description": "酪農家の話と模型牛による搾乳体験から、給食や家庭で飲む牛乳の向こう側が見えてきます。",
+      "eligibility": "小学生と保護者20組。無料。持ち物はエプロン・三角巾・マスク。",
+      "registration": "要申込。キャンセルに伴い再募集（先着順）。空きは主催者の案内を確認",
+      "official": [
+        {
+          "name": "近畿農政局",
+          "url": "https://www.maff.go.jp/kinki/press/chikusan/261109.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2026-12-19",
+          "start": "13:30",
+          "end": "16:00",
+          "venue": "近畿農政局 第1会議室（京都市上京区）"
+        }
+      ],
+      "registrationStatus": "reservation"
+    },
+    {
+      "id": "shibuya-animal-welfare-2026-12-19",
+      "region": "kanto",
+      "category": "welfare",
+      "place": "東京都 渋谷区",
+      "title": "渋谷で、畜産動物のくらしを考える",
+      "description": "アニマルライツセンターの勉強会。鶏、豚、牛をめぐる国内外の事例を聞き、取り組みが変わった背景を参加者で考えます。",
+      "eligibility": "動物のために何かしたい人、すでに活動している人。",
+      "registration": "事前申込が必要。詳細は主催者の案内を確認",
+      "registrationStatus": "reservation",
+      "official": [
+        {
+          "name": "アニマルライツセンター",
+          "url": "https://www.hopeforanimals.org/animal-welfare/basesibuya202612/"
+        }
+      ],
+      "times": [
+        {
+          "date": "2026-12-19",
+          "start": "13:00",
+          "end": "15:30",
+          "venue": "アットビジネスセンターサテライト渋谷宇田川 501（宇田川町36-6、5階）"
+        }
+      ]
+    }
+  ]
+}

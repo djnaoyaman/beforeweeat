@@ -1,0 +1,8 @@
+.field-note{box-sizing:border-box;width:min(100% - 2rem,69rem);margin:clamp(12px,2vw,30px) auto clamp(31px,7vw,86px);color:#1b3027;border-block:1px solid #1b30274f}
+.field-note a{box-sizing:border-box;display:grid;grid-template-columns:75px minmax(0,1fr) auto;align-items:center;gap:clamp(12px,3vw,40px);min-height:120px;padding:14px clamp(8px,3vw,32px);color:inherit;text-decoration:none}
+.field-note a:focus-visible{outline:3px solid #a34429;outline-offset:3px}.field-note a:hover h2{text-decoration:underline;text-underline-offset:.21em}
+.field-note-mark{color:#556b54;display:grid;place-items:center}.field-note-mark svg{max-width:100%;height:auto}
+.field-note h2{font:500 clamp(22px,4vw,38px)/1.3 'Noto Serif JP','Yu Mincho',serif;letter-spacing:.04em;margin:.15em 0 .24em}
+.field-note p{margin:0;font-size:clamp(.82rem,1.75vw,.97rem);color:#455b4e}.field-note p[lang=en]{font:700 .72rem/1.3 ui-monospace,monospace;letter-spacing:.16em;color:#9a4026}
+.field-note-cta{font-size:.85rem;font-weight:700;color:#8d3924;white-space:nowrap;text-decoration:underline;text-underline-offset:.26em}
+@media(max-width:540px){.field-note a{grid-template-columns:49px minmax(0,1fr);gap:4px 12px;padding-block:13px}.field-note-cta{grid-column:2}}
