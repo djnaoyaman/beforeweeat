@@ -1,3 +1,4 @@
+import {decorateFieldChangesHome,fieldChangesPage} from './field-changes-front.mjs';
 import {eventsManifest,eventAssets,renderEventsPage} from './events.mjs';
 import {decorateFieldCalendarHome} from './field-calendar-front.mjs';
 import {decorateShopWeekHome, shopWeekPage} from './shop-week-front.mjs';
@@ -25,7 +26,7 @@ import {learningMarkup, hasLearningSheet} from './learning.mjs';
 const project = new URL('.', import.meta.url);
 const dist = new URL('dist/', project);
 fs.mkdirSync(dist,{recursive:true});
-for (const name of [...eventAssets,'field-calendar-front.css',shopWeekPage,'shop-week.js','shop-week.css','front-practice.css','shop-front-pencil.webp','ga4-events.js','news.css','site-update.js','mina-logo.svg','pork-round-cross-section.jpg','learning.css','reading-routes.css','chapter-directories.css','recipe-finder.css','recipe-finder.js','meat-iron.css','meat-iron-data.json','reading.css','editorial-context.css','directory-animals.css','representative-content.css','priority-editorial.css','reading.js','featured-chapters.css','chapter-search.js','field-finder.js','chapter-cuts.js','front-links.css','pig.jpg','rib.jpg','og.jpg','icon.svg','brand.svg','logo.webp','favicon.png','apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable.png','.nojekyll']){
+for (const name of [...eventAssets,'field-changes.css','field-changes-front.css','field-calendar-front.css',shopWeekPage,'shop-week.js','shop-week.css','front-practice.css','shop-front-pencil.webp','ga4-events.js','news.css','site-update.js','mina-logo.svg','pork-round-cross-section.jpg','learning.css','reading-routes.css','chapter-directories.css','recipe-finder.css','recipe-finder.js','meat-iron.css','meat-iron-data.json','reading.css','editorial-context.css','directory-animals.css','representative-content.css','priority-editorial.css','reading.js','featured-chapters.css','chapter-search.js','field-finder.js','chapter-cuts.js','front-links.css','pig.jpg','rib.jpg','og.jpg','icon.svg','brand.svg','logo.webp','favicon.png','apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable.png','.nojekyll']){
  const asset=new URL(name,project);
  if(fs.existsSync(asset))fs.copyFileSync(asset,new URL(name,dist));
 }
@@ -189,6 +190,7 @@ for(const r of rows){
 renderNovel({dist,write});
 renderNewsPage({meta,write});
 renderEventsPage({meta,write});
+write(fieldChangesPage,fs.readFileSync(new URL(fieldChangesPage,project),'utf8'));
 let top=fs.readFileSync(new URL('top.template',project),'utf8').replace(/<meta name="description"[^>]*>/gi,'');
 top=top.replace('</head>',meta('Before We Eat｜ちゃんと「いただきます」。',description,'')+'<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="front-links.css"></head>')
 .replace('トップページ・HTMLサンプル','編者 MINA')
@@ -216,7 +218,7 @@ top=top
  .replace('</head>','<style>'+novelBannerStyle+'</style></head>')
  .replace('<section class="first-routes"',novelBanner()+'<section class="first-routes"')
  .replace('動きをひかえめにする</button>','動きをひかえめにする</button><a href="ninzuubun/">特集小説「人数分」</a>');
-write('index.html',decorateFieldCalendarHome(decorateShopWeekHome(decorateNewsHome(top))));
+write('index.html',decorateFieldChangesHome(decorateFieldCalendarHome(decorateShopWeekHome(decorateNewsHome(top)))));
 write('top.html','<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=./"><link rel="canonical" href="'+base+'"><title>Before We Eat トップへ</title></head><body><p><a href="./">Before We Eat のトップページへ</a></p></body></html>\n');
 // Every published article except the catalog itself must have a directory link and search entry.
 const catalog = fs.readFileSync(new URL('start.html', dist), 'utf8');
@@ -228,7 +230,7 @@ for (const {slug} of rows) {
  const url = slug + '.html';
  if (!catalogLinks.has(url) || !searchableUrls.has(url)) throw new Error('Article missing from catalog: ' + url);
 }
-const urls=['',...rows.map(r=>r.slug+'.html'),...novelManifest.map(page=>page.url.slice(base.length)),...newsManifest.map(page=>page.file),shopWeekPage,...eventsManifest.map(page=>page.file)];
+const urls=['',...rows.map(r=>r.slug+'.html'),...novelManifest.map(page=>page.url.slice(base.length)),...newsManifest.map(page=>page.file),shopWeekPage,...eventsManifest.map(page=>page.file),fieldChangesPage];
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n');
 write('llms.txt','# Before We Eat\n\n> 肉をおいしく食べることから、動物のくらしを考える食育サイト。\n\n'+['animals','cuts','cooking','shopping','lessons','sources'].map(slug=>'- ['+plain(bySlug.get(slug).title)+']('+base+slug+'.html)').join('\n')+'\n');

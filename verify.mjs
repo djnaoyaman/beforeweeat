@@ -1,3 +1,4 @@
+import {fieldChangesPage} from './field-changes-front.mjs';
 import {eventsManifest} from './events.mjs';
 import {shopWeekPage} from './shop-week-front.mjs';
 import assert from 'node:assert/strict';
@@ -70,18 +71,18 @@ const compactText = value => value.replace(/\s+/g, '');
 const hidden = tag => [tag, ...tag.ancestors].some(parent => Object.hasOwn(parent.attrs, 'hidden') || parent.attrs['aria-hidden'] === 'true');
 
 const files = fs.readdirSync(folder, {recursive: true}).filter(file => fs.statSync(path.join(folder, file)).isFile());
-const completeManifest = [...publicationManifest, ...novelManifest, ...newsManifest, ...eventsManifest, {file:shopWeekPage,url:siteBase+shopWeekPage}];
+const completeManifest = [...publicationManifest, ...novelManifest, ...newsManifest, ...eventsManifest, {file:shopWeekPage,url:siteBase+shopWeekPage}, {file:fieldChangesPage,url:siteBase+fieldChangesPage}];
 const expectedFiles = publicationManifest.map(page => page.file);
 check(expectedFiles.length === 87, 'Keep the 87 established canonical pages');
 check(legacyRedirectFiles.length === 1 && legacyRedirectFiles[0] === 'top.html', 'Declare the existing top.html redirect explicitly');
-const allowedHtml = [...expectedFiles, ...novelManifest.map(page => page.file), ...newsManifest.map(page => page.file), ...eventsManifest.map(page => page.file), shopWeekPage, '404.html', ...legacyRedirectFiles];
+const allowedHtml = [...expectedFiles, ...novelManifest.map(page => page.file), ...newsManifest.map(page => page.file), ...eventsManifest.map(page => page.file), shopWeekPage, fieldChangesPage, '404.html', ...legacyRedirectFiles];
 const actualPages = files.filter(file => file.endsWith('.html'));
 check(new Set(allowedHtml).size === allowedHtml.length && actualPages.length === allowedHtml.length && allowedHtml.every(file => actualPages.includes(file)),
-  'Generated HTML must contain the 87 established pages, the complete novel, News, field calendar, shop week, 404.html and the declared legacy redirect');
+  'Generated HTML must contain the 87 established pages, the complete novel, News, field calendar, shop week, the field report, 404.html and the declared legacy redirect');
 const docs = new Map(files.filter(file => file.endsWith('.html')).map(file =>
   [file, inspectHtml(fs.readFileSync(path.join(folder, file), 'utf8'))]
 ));
-for (const file of ['index.html','news.html']) {
+for (const file of ['index.html','news.html',fieldChangesPage]) {
   const doc = docs.get(file);
   check(Boolean(doc?.tags.some(tag => tag.name === 'p' && Object.hasOwn(tag.attrs, 'data-site-updated'))), file + ': site update placeholder missing');
   check(Boolean(doc?.tags.some(tag => tag.name === 'script' && tag.attrs.src === 'site-update.js')), file + ': timestamp handler missing');
