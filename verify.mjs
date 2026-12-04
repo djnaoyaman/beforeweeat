@@ -1,3 +1,4 @@
+import {shopWeekPage} from './shop-week-front.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,14 +69,14 @@ const compactText = value => value.replace(/\s+/g, '');
 const hidden = tag => [tag, ...tag.ancestors].some(parent => Object.hasOwn(parent.attrs, 'hidden') || parent.attrs['aria-hidden'] === 'true');
 
 const files = fs.readdirSync(folder, {recursive: true}).filter(file => fs.statSync(path.join(folder, file)).isFile());
-const completeManifest = [...publicationManifest, ...novelManifest, ...newsManifest];
+const completeManifest = [...publicationManifest, ...novelManifest, ...newsManifest, {file:shopWeekPage,url:siteBase+shopWeekPage}];
 const expectedFiles = publicationManifest.map(page => page.file);
 check(expectedFiles.length === 87, 'Keep the 87 established canonical pages');
 check(legacyRedirectFiles.length === 1 && legacyRedirectFiles[0] === 'top.html', 'Declare the existing top.html redirect explicitly');
-const allowedHtml = [...expectedFiles, ...novelManifest.map(page => page.file), ...newsManifest.map(page => page.file), '404.html', ...legacyRedirectFiles];
+const allowedHtml = [...expectedFiles, ...novelManifest.map(page => page.file), ...newsManifest.map(page => page.file), shopWeekPage, '404.html', ...legacyRedirectFiles];
 const actualPages = files.filter(file => file.endsWith('.html'));
 check(new Set(allowedHtml).size === allowedHtml.length && actualPages.length === allowedHtml.length && allowedHtml.every(file => actualPages.includes(file)),
-  'Generated HTML must contain the 87 established pages, the complete novel, News, 404.html and the declared legacy redirect');
+  'Generated HTML must contain the 87 established pages, the complete novel, News, shop week, 404.html and the declared legacy redirect');
 const docs = new Map(files.filter(file => file.endsWith('.html')).map(file =>
   [file, inspectHtml(fs.readFileSync(path.join(folder, file), 'utf8'))]
 ));
