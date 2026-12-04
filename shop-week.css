@@ -7,3 +7,5 @@
 h2,h3{line-height:1.48}
 .panel{border-block:0;border-block-start:1px solid var(--rule)}
 .shelf[data-kind=left] b{color:var(--ink)}
+
+.shop-illustration{margin:0;min-width:0}.shop-illustration img{display:block;width:100%;height:auto;object-fit:contain}
