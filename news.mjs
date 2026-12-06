@@ -23,8 +23,8 @@ export function validateNews(entries) {
   return entries.map((entry, i) => {
     const key = 'News entry ' + (i + 1);
     if (!entry || Array.isArray(entry) || typeof entry !== 'object') throw new Error(key + ' must be an object');
-    const {id,type,verifiedOn,publishedOn,eventDate,title,summary,source,url} = entry;
-    const expectedFields = new Set(['id','type','verifiedOn','publishedOn','eventDate','title','summary','source','url']);
+    const {id,type,verifiedOn,publishedOn,eventDate,title,summary,source,url,related} = entry;
+    const expectedFields = new Set(['id','type','verifiedOn','publishedOn','eventDate','title','summary','source','url','related']);
     if (Object.keys(entry).some(field => !expectedFields.has(field))) throw new Error(key + ' has an unrecognized field');
     if (typeof id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || ids.has(id)) throw new Error(key + ' has invalid or duplicate id');
     if (!['news','event'].includes(type) || !validDate(verifiedOn) || (publishedOn !== undefined && (!validDate(publishedOn) || publishedOn > verifiedOn)) || (eventDate !== undefined && (type !== 'event' || !validDate(eventDate)))) throw new Error(key + ' has invalid type or date');
@@ -34,9 +34,10 @@ export function validateNews(entries) {
     const destination = original.href;
     original.hash = '';
     if (urls.has(original.href)) throw new Error(key + ' repeats another source URL');
+    if (related !== undefined && (!related || Array.isArray(related) || typeof related !== 'object' || Object.keys(related).length !== 2 || typeof related.file !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(related.file) || typeof related.label !== 'string' || !related.label.trim() || !fs.existsSync(new URL(related.file, import.meta.url)))) throw new Error(key + ' needs a valid related page and label');
     ids.add(id);
     urls.add(original.href);
-    return {id,type,verifiedOn,publishedOn,eventDate,title,summary,source,url:destination};
+    return {id,type,verifiedOn,publishedOn,eventDate,title,summary,source,url:destination,related};
   }).sort((a,b) => b.verifiedOn.localeCompare(a.verifiedOn) || (b.publishedOn||'').localeCompare(a.publishedOn||'') || a.id.localeCompare(b.id));
 }
 export const newsEntries = validateNews(JSON.parse(fs.readFileSync(new URL('data/news.json', import.meta.url), 'utf8')));
@@ -48,11 +49,11 @@ const newsList = (entries, preview) => {
     '<li><p class="bwe-news__meta"><strong>'+(type==='event'?'イベント':'ニュース')+'</strong> '+time(eventDate||publishedOn||verifiedOn)+'</p>'+
     '<h3><a class="bwe-news__item-link" href="news.html#news-'+id+'">'+escape(title)+'<span aria-hidden="true">＋</span></a></h3></li>').join('')+'</ul>';
   const heading = 'h2';
-  return '<ul class="bwe-news__list">'+entries.map(({id,type,verifiedOn,publishedOn,eventDate,title,summary,source,url}) =>
+  return '<ul class="bwe-news__list">'+entries.map(({id,type,verifiedOn,publishedOn,eventDate,title,summary,source,url,related}) =>
     '<li'+(preview?'':' id="news-'+id+'"')+'><p class="bwe-news__meta"><strong>'+ (type==='event'?'イベント':'ニュース')+'</strong>'+
     (publishedOn?' <span>発表 '+time(publishedOn)+'</span>':'')+(eventDate?' <span>開催 '+time(eventDate)+'</span>':'')+
     ' <span>確認 '+time(verifiedOn)+'</span></p><'+heading+'>'+escape(title)+'</'+heading+'><p>'+escape(summary)+'</p>'+
-    '<a class="bwe-news__source" href="'+escape(url)+'">'+escape(source)+'の公式情報を読む</a></li>').join('')+'</ul>';
+    '<a class="bwe-news__source" href="'+escape(url)+'">'+escape(source)+'の公式情報を読む</a>'+(related ? '<p><a href="'+escape(related.file)+'">'+escape(related.label)+'</a></p>' : '')+'</li>').join('')+'</ul>';
 };
 export const newsAssets = '<link rel="stylesheet" href="news.css?v=editorial-20261204"><script src="site-update.js" defer></script>';
 const siteUpdateMarkup = '<p class="bwe-news__updated" data-site-updated hidden>サイト最終更新：<time></time></p>';

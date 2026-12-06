@@ -1,5 +1,20 @@
 [
   {
+    "id": "yokkaichi-food-drive-2026-12-12",
+    "type": "event",
+    "verifiedOn": "2026-12-07",
+    "publishedOn": "2026-12-03",
+    "eventDate": "2026-12-12",
+    "title": "12月12日、四日市で戸棚の一品をこども食堂へ",
+    "summary": "12月12日（土）10時〜15時30分、四日市市文化会館の展示棟1階で、家庭で使う予定のない食品を受け付けます。未開封で常温保存ができ、賞味期限まで1か月以上あるものが対象です。缶詰や乾麺などは、市の社会福祉協議会を通じてこども食堂などに届きます。買い足す前に戸棚を見て、家で使う分と、持っていける分を分けてみませんか。",
+    "source": "四日市市（開催・持ち込み条件の案内）",
+    "url": "https://www.city.yokkaichi.lg.jp/www/contents/1794471118190/index.html",
+    "related": {
+      "file": "shopping.html",
+      "label": "家にある分から、買う量を決める"
+    }
+  },
+  {
     "id": "maff-kinki-meat-to-table-2026-12-22",
     "type": "event",
     "verifiedOn": "2026-12-06",
