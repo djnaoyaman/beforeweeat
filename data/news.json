@@ -1,5 +1,20 @@
 [
   {
+    "id": "yokohama-style-market-2026-12-12",
+    "type": "event",
+    "verifiedOn": "2026-12-10",
+    "publishedOn": "2026-11-11",
+    "eventDate": "2026-12-12",
+    "title": "曲がった野菜に、売り場をつくる",
+    "summary": "大きさがそろわない。少し曲がっている。それだけで、いつもの売り場に並びにくい野菜があります。12月12日（土）・13日（日）11〜18時、横浜・日本大通りの「YOKOHAMA STYLE FESTIVAL」で、夕方マルシェが横浜市内で採れた規格外野菜を販売します（Dブース）。横浜の竹からつくった「ハマのメンマ」は別の23番。入場無料、予約不要です。買うなら、まず家で食べきれる分から。",
+    "source": "横浜市（出展内容）",
+    "url": "https://style100.city.yokohama.lg.jp/festival2026/food/",
+    "related": {
+      "file": "shopping.html",
+      "label": "家で食べきれる分を決めてから、買いに行く"
+    }
+  },
+  {
     "id": "kanagawa-coaster-food-loss-2027-01-15",
     "type": "event",
     "verifiedOn": "2026-12-09",

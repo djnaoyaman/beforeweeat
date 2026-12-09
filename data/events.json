@@ -170,6 +170,48 @@
           "venue": "アットビジネスセンターサテライト渋谷宇田川 501（宇田川町36-6、5階）"
         }
       ]
+    },
+    {
+      "id": "yokohama-style-market-2026-12-12",
+      "region": "kanto",
+      "category": "market",
+      "place": "神奈川県 横浜市",
+      "title": "曲がった野菜に、売り場をつくる",
+      "description": "YOKOHAMA STYLE FESTIVALのDブース（夕方マルシェ）で市内産の規格外野菜を販売。横浜の竹を使った「ハマのメンマ」は別の23番。会期後も市役所2階のTSUBAKI食堂の店先に規格外野菜の棚があります（納品は不定期）。",
+      "eligibility": "どなたでも。入場無料。飲食・買い物や一部体験は有料。荒天等による変更・中止は公式サイトへ。",
+      "registration": "イベント入場は予約不要。",
+      "official": [
+        {
+          "name": "横浜市（開催案内）",
+          "url": "https://www.city.yokohama.lg.jp/kanko-bunka/kanko-event/eventannai/kyoku-sagasu/green/stylefestival.html"
+        },
+        {
+          "name": "主催者（会場マップ・変更案内）",
+          "url": "https://style100.city.yokohama.lg.jp/festival2026/"
+        },
+        {
+          "name": "主催者（フード出展）",
+          "url": "https://style100.city.yokohama.lg.jp/festival2026/food/"
+        },
+        {
+          "name": "夕方マルシェ（会期後の常設棚）",
+          "url": "https://www.woo-by.co.jp/projects/case_study-hanbai-260801/"
+        }
+      ],
+      "times": [
+        {
+          "date": "2026-12-12",
+          "start": "11:00",
+          "end": "18:00",
+          "venue": "日本大通り（横浜市中区）"
+        },
+        {
+          "date": "2026-12-13",
+          "start": "11:00",
+          "end": "18:00",
+          "venue": "日本大通り（横浜市中区）"
+        }
+      ]
     }
   ]
 }

@@ -3,7 +3,7 @@ const base='https://djnaoyaman.github.io/beforeweeat/';
 export const eventsManifest=[{file:'events.html',url:base+'events.html'}];
 export const eventAssets=['field-calendar.css','field-calendar.js'];
 const regions={hokkaido:'北海道',tohoku:'東北',kanto:'関東',chubu:'中部',kinki:'近畿',chugoku:'中国',shikoku:'四国',kyushu:'九州・沖縄'};
-const categories={'food-drive':'食品を寄付',visit:'農場・現場見学',learn:'食育・ワークショップ',welfare:'動物福祉'};
+const categories={'food-drive':'食品を寄付',visit:'農場・現場見学',learn:'食育・ワークショップ',welfare:'動物福祉',market:'買い物・マルシェ'};
 const h=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
 const clock=t=>typeof t==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t);
