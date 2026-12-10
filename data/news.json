@@ -1,5 +1,19 @@
 [
   {
+    "id": "alice-waters-screening-yokohama-2027-01-27",
+    "type": "event",
+    "verifiedOn": "2026-12-11",
+    "eventDate": "2027-01-27",
+    "title": "給食をつくる人に会う映画。新横浜で上映",
+    "summary": "いつもの給食は、誰が育てた食材からできているのでしょう。アリス・ウォータースが日本の学校で給食を味わい、生産者や料理人を訪ねるドキュメンタリー『食べることは生きること』が、1月27日（水）14時30分から新横浜のスペースオルタで上映されます。16時30分まで（受付14時から）。組合員でなくても参加でき、無料・要事前申込、先着50名です。申込フォームは案内のチラシから。",
+    "source": "パルシステム神奈川（開催案内・申込チラシ）",
+    "url": "https://www.palsystem-kanagawa.coop/event/detail/conet_2027_0127/",
+    "related": {
+      "file": "lessons.html",
+      "label": "いつもの一皿から、食べものが届くまでを考える"
+    }
+  },
+  {
     "id": "yokohama-style-market-2026-12-12",
     "type": "event",
     "verifiedOn": "2026-12-10",

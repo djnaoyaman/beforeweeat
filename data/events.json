@@ -212,6 +212,39 @@
           "venue": "日本大通り（横浜市中区）"
         }
       ]
+    },
+    {
+      "id": "alice-waters-screening-yokohama-2027-01-27",
+      "region": "kanto",
+      "category": "learn",
+      "place": "神奈川県 横浜市港北区",
+      "title": "新横浜で観る「食べることは生きること」",
+      "description": "アリス・ウォータースが日本の給食を味わい、生産者や料理人を訪ねる映画。主催は神奈川県生活協同組合連合会と、かながわCo-ネット福祉健康委員会。",
+      "eligibility": "一般参加可。入場無料。先着50名。",
+      "registration": "Webで事前申込。定員に達し次第締切。受付14:00。最新の空き状況は公式情報へ。",
+      "registrationStatus": "reservation",
+      "official": [
+        {
+          "name": "パルシステム神奈川（開催・チラシ）",
+          "url": "https://www.palsystem-kanagawa.coop/event/detail/conet_2027_0127/"
+        },
+        {
+          "name": "主催者の申込フォーム（Web）",
+          "url": "https://ssl.form-mailer.jp/fms/05373028890708"
+        },
+        {
+          "name": "ユナイテッドピープル（作品概要）",
+          "url": "https://unitedpeople.jp/alice/about"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-27",
+          "start": "14:30",
+          "end": "16:30",
+          "venue": "スペースオルタ（オルタナティブ生活館 地下1階、新横浜2-8-4）"
+        }
+      ]
     }
   ]
 }
