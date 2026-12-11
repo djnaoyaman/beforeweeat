@@ -1,5 +1,20 @@
 [
   {
+    "id": "zoorasia-buffet-food-loss-2026-12-20",
+    "type": "event",
+    "verifiedOn": "2026-12-12",
+    "publishedOn": "2026-12-09",
+    "eventDate": "2026-12-20",
+    "title": "ホテルで余った果物が、チンパンジーのおやつに",
+    "summary": "ホテルのブッフェで提供され、時間内に食べられなかった果物やパンが、よこはま動物園ズーラシア（横浜市旭区）でチンパンジーのおやつになります。12月20日・1月17日・2月21日（いずれも日曜）14時15分から、チンパンジー展示場前の飼育員の解説で見られます。12月は果物を使ったクリスマスのおやつを予定。見学する人は開始時刻に展示場前へ（入園料が必要です）。自分で食べ物を持っていく企画ではありません。天候や動物の体調で変更・中止になる場合があります。",
+    "source": "横浜市（取組と開催日時、発表資料PDFあり）",
+    "url": "https://www.city.yokohama.lg.jp/city-info/koho-kocho/press/shigen/2026/1209YRC.html",
+    "related": {
+      "file": "shopping.html",
+      "label": "家で食べきれる分を決めてから、買いに行く"
+    }
+  },
+  {
     "id": "alice-waters-screening-yokohama-2027-01-27",
     "type": "event",
     "verifiedOn": "2026-12-11",
