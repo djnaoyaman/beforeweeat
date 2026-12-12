@@ -245,6 +245,42 @@
           "venue": "スペースオルタ（オルタナティブ生活館 地下1階、新横浜2-8-4）"
         }
       ]
+    },
+    {
+      "id": "shinagawa-safe-takeaway-2027-01-15",
+      "region": "kanto",
+      "category": "learn",
+      "place": "東京都 品川区",
+      "title": "残った一皿は持ち帰れる？ 品川区で食べ残しの講座",
+      "description": "消費者庁とホテルの担当者から、外食の食べ残しを持ち帰る際の食品衛生と取組事例を聞く講演会です。開場は13時30分。",
+      "eligibility": "区民が対象。飲食店事業者も歓迎。参加無料、定員100名。",
+      "registration": "事前申込。区の電子申請・電話・FAX・窓口で受付。託児希望は2026年12月18日（金）まで。通常の締切：",
+      "registrationStatus": "reservation",
+      "deadline": {
+        "date": "2027-01-14"
+      },
+      "official": [
+        {
+          "name": "品川区（会場・申込方法）",
+          "url": "https://www.city.shinagawa.tokyo.jp/kenko/eisei/1003111/1003112.html"
+        },
+        {
+          "name": "品川区（電子申請）",
+          "url": "https://apply.e-tumo.jp/city-shinagawa-u/offer/offerList_detail?tempSeq=5133"
+        },
+        {
+          "name": "消費者庁（持ち帰りのガイドライン）",
+          "url": "https://www.caa.go.jp/notice/entry/040534/"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-15",
+          "start": "14:00",
+          "end": "16:00",
+          "venue": "品川区役所 第三庁舎6階 講堂"
+        }
+      ]
     }
   ]
 }
