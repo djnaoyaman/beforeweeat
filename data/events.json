@@ -2,6 +2,30 @@
   "verifiedOn": "2026-12-04",
   "items": [
     {
+      "id": "yokohama-stadium-food-drive-2026-12-20",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "神奈川県 横浜市",
+      "title": "観戦の前に、家で余った食品を。日産スタジアムでフードドライブ",
+      "description": "観戦当日、家庭で使い切れない食品をフードバンク横浜へ。横浜キヤノンイーグルスと横浜スカイビルが回収します。",
+      "eligibility": "未開封で常温保存でき、原則、賞味期限まで2か月以上ある食品。日付表示がない米・砂糖・塩の扱いなどは公式案内を確認してください。",
+      "registration": "当日、東ゲート前の受付へ。主催者の案内に寄付の事前申込の記載はありません。",
+      "official": [
+        {
+          "name": "横浜キヤノンイーグルス（開催・持ち込み案内）",
+          "url": "https://www.canon-eagles.jp/news/info/20261215.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2026-12-20",
+          "start": "11:00",
+          "end": "14:30",
+          "venue": "日産スタジアム 東ゲート前"
+        }
+      ]
+    },
+    {
       "id": "sapporo-milk-museum-winter-2026-12-21",
       "region": "hokkaido",
       "category": "visit",
