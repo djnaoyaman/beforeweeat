@@ -2,6 +2,30 @@
   "verifiedOn": "2026-12-04",
   "items": [
     {
+      "id": "hiratsuka-cityhall-food-drive-2027-01-20",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "神奈川県 平塚市",
+      "title": "平塚市役所の5階で、家で余った食品を受け付けます",
+      "description": "家庭で食べきれない食品を集め、フードバンク湘南を通じて食の支援に届けます。",
+      "eligibility": "未開封で常温保存でき、賞味期限の表示があり、期限まで2か月以上ある食品。",
+      "registration": "事前申込不要。窓口へ直接お持ちください。",
+      "official": [
+        {
+          "name": "平塚市（開催日時・持ち込み条件）",
+          "url": "https://www.city.hiratsuka.kanagawa.jp/events/page-e_00493.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-20",
+          "start": "10:00",
+          "end": "13:00",
+          "venue": "平塚市役所本館5階 環境政策課窓口"
+        }
+      ]
+    },
+    {
       "id": "yokohama-stadium-food-drive-2026-12-20",
       "region": "kanto",
       "category": "food-drive",

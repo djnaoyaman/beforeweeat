@@ -1,5 +1,19 @@
 [
   {
+    "id": "hiratsuka-cityhall-food-drive-2027-01-20",
+    "type": "event",
+    "verifiedOn": "2026-12-20",
+    "eventDate": "2027-01-20",
+    "title": "平塚市役所の5階で、家で余った食品を受け付けます",
+    "summary": "2027年1月20日（水）10時〜13時、平塚市役所本館5階の環境政策課窓口でフードドライブを行います。事前申込は不要。米や乾麺、缶詰など、未開封で常温保存でき、賞味期限の表示があり、期限まで2か月以上あるものが対象です。集まった食品はフードバンク湘南を通じて食の支援に届けられます。",
+    "source": "平塚市（開催日時・持ち込み条件）",
+    "url": "https://www.city.hiratsuka.kanagawa.jp/events/page-e_00493.html",
+    "related": {
+      "file": "shopping.html",
+      "label": "家にある食品を見直す"
+    }
+  },
+  {
     "id": "setagaya-sports-food-drive-2027-01",
     "type": "event",
     "verifiedOn": "2026-12-19",
