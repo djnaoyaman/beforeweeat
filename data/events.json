@@ -2,6 +2,30 @@
   "verifiedOn": "2026-12-04",
   "items": [
     {
+      "id": "setagaya-kamiuma-food-drive-2027-01-27",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "東京都 世田谷区",
+      "title": "缶詰ひとつから。世田谷・上馬でフードドライブ",
+      "description": "家で使い切れない食品を1点から受け付け、地区の社会福祉協議会を通じて上馬地区内の子ども食堂などへ届けます。",
+      "eligibility": "包装に傷みのない未開封の常温保存品。日本語の食品表示があり、原則として賞味期限まで1か月以上。米は精米日の記載が必要。",
+      "registration": "事前申込不要。会場へ直接お持ちください。",
+      "official": [
+        {
+          "name": "世田谷区（開催日時・持ち込み条件）",
+          "url": "https://www.city.setagaya.lg.jp/01012/29343.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-27",
+          "start": "10:00",
+          "end": "15:00",
+          "venue": "上馬まちづくりセンター2階 活動フロア（世田谷区上馬4丁目10番17号）"
+        }
+      ]
+    },
+    {
       "id": "hiratsuka-cityhall-food-drive-2027-01-20",
       "region": "kanto",
       "category": "food-drive",
