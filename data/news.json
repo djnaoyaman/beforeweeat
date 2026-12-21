@@ -1,5 +1,19 @@
 [
   {
+    "id": "fujisawa-city-food-drive-2027-01-04",
+    "type": "event",
+    "verifiedOn": "2026-12-22",
+    "eventDate": "2027-01-04",
+    "title": "年明けの藤沢で、家に余った食品を寄付できます",
+    "summary": "2027年1月4日（月）から8日（金）まで、藤沢市役所本庁舎8階の環境総務課と各市民センターで、家庭で余った食品を受け付けます。各日8:30〜12:00、13:00〜17:00。未開封の常温保存品で、賞味期限まで1か月以上（できれば2か月以上）。米などは賞味期限表示の例外です。お酒や外装が破れたものは受け付けません。リサイクルプラザ藤沢は食品の受け入れを休止中です。",
+    "source": "藤沢市（受付期間・場所・持ち込み条件）",
+    "url": "https://www.city.fujisawa.kanagawa.jp/kankyou-s/fooddrive.html",
+    "related": {
+      "file": "shopping.html",
+      "label": "買い物の前に、家にある食品を見直す"
+    }
+  },
+  {
     "id": "setagaya-kamiuma-food-drive-2027-01-27",
     "type": "event",
     "verifiedOn": "2026-12-21",
