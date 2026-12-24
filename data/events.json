@@ -2,6 +2,36 @@
   "verifiedOn": "2026-12-04",
   "items": [
     {
+      "id": "saga-prefecture-food-drive-2027-01-20",
+      "region": "kyushu",
+      "category": "food-drive",
+      "place": "佐賀県 佐賀市",
+      "title": "戸棚の備えを、次の食卓へ。佐賀県庁で食品寄付",
+      "description": "家庭で余った食品などを寄付する、佐賀県フードバンク連絡会の県内一斉フードドライブへの協力会場です。",
+      "eligibility": "未開封で常温保存でき、賞味期限まで原則1か月以上。白米は精米後1か月以内、玄米は前年度産以降。生鮮品、冷蔵・冷凍品、アルコール、手作り品は対象外。",
+      "registration": "公式案内に事前申込の記載はありません。受付時間内に持参してください。",
+      "official": [
+        {
+          "name": "佐賀県（開催日時・場所・寄付の条件）",
+          "url": "https://www.pref.saga.lg.jp/kiji003122104/index.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-20",
+          "start": "11:00",
+          "end": "14:00",
+          "venue": "佐賀県庁新館1階 県民ホール（佐賀市城内1丁目1番59号）"
+        },
+        {
+          "date": "2027-01-21",
+          "start": "11:00",
+          "end": "14:00",
+          "venue": "佐賀県庁新館1階 県民ホール（佐賀市城内1丁目1番59号）"
+        }
+      ]
+    },
+    {
       "id": "niigata-agri-park-sheep-2027-01-16",
       "region": "chubu",
       "category": "visit",
