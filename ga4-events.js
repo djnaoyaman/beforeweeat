@@ -1,53 +1,9 @@
-(() => {
+window.minaWhenReady?.(contentGroup => {
   'use strict';
-
-  const analytics = window.gtag;
-  if (typeof analytics !== 'function' || window.__bweEventsBound) return;
+  if (window.__bweEventsBound) return;
   window.__bweEventsBound = true;
-  const measurementId = 'G-HBPDX2M5HR';
-
-  const path = location.pathname.replace(/^\/beforeweeat\/?/, '');
-  const slug = path.replace(/\/index\.html$/, '').replace(/\.html$/, '') || 'home';
-  const novel = slug === 'ninzuubun' || slug.startsWith('ninzuubun/');
-  const recipePattern = /^(stew|bbq-ribs|crispy-chicken|ginger-pork|pork-cutlet|miso-soup|plate-\d+)$/;
-  const animalPattern = /^(animals|welfare|cow|pig|hen|hens|chicks|pig-rest|sows|calves|feet)$/;
-  const fieldPattern = /^(field-cases|case-[a-z-]+)$/;
-  const lessonPattern = /^(lessons|lesson-[a-z-]+)$/;
-  const cutPattern = /^(cuts|loin|pork-round|ribs|beef-shank|beef-round|chicken-cuts|beef-cuts|pig-cuts|chicken-guide|nutrition|buy-bone)$/;
-  const contentGroup = novel ? 'novel'
-    : recipePattern.test(slug) ? 'recipe'
-    : fieldPattern.test(slug) ? 'field_case'
-    : lessonPattern.test(slug) ? 'lesson'
-    : animalPattern.test(slug) ? 'animal_life'
-    : cutPattern.test(slug) ? 'cut'
-    : /^(start|cooking|sources|editorial|mina|shopping|people)$/.test(slug) ? 'index'
-    : 'article';
-  const animal = /pig|pork|loin|sows/.test(slug) ? 'pig'
-    : /cow|beef|calves/.test(slug) ? 'cow'
-    : /hen|chicken|chicks/.test(slug) ? 'hen'
-    : 'none';
-
-  analytics('set', {
-    content_group: contentGroup,
-    bwe_animal: animal,
-    bwe_page_path: location.pathname
-  });
-
-  function send(name, parameters = {}) {
-    if (location.hostname !== 'djnaoyaman.github.io' || window['ga-disable-' + measurementId]) return;
-    try {
-      analytics('event', name, {
-        content_group: contentGroup,
-        bwe_animal: animal,
-        bwe_page_path: location.pathname,
-        ...parameters,
-        send_to: measurementId,
-        page_location: location.origin + location.pathname,
-        page_referrer: document.referrer.split(/[?#]/)[0],
-        transport_type: 'beacon'
-      });
-    } catch (_) { /* Measurement must not interrupt reading or interaction. */ }
-  }
+  const novel = contentGroup === 'novel';
+  const send = window.minaTrack;
 
   function observeOnce(element, seconds, callback, threshold = 0.5) {
     if (!element || !('IntersectionObserver' in window)) return;
@@ -95,10 +51,8 @@
       const match = String(label || '').match(/第([一二三四五六七八])章/);
       return match ? '一二三四五六七八'.indexOf(match[1]) + 1 : 0;
     }
-    if (document.body.classList.contains('n-landing')) {
-      // bwe_novel_view is derived from the matching page_view in GA4.
-    } else {
-      // bwe_novel_view is derived from the matching page_view in GA4.
+    // The novel landing event, if configured, is derived from page_view in GA4.
+    if (!document.body.classList.contains('n-landing')) {
       observeOnce(document.getElementById('prose'), 10, () => send('bwe_novel_read', {
         bwe_work_id: 'ninzuubun', bwe_scene_id: sceneId, bwe_chapter: chapter
       }), 0.1);
@@ -145,7 +99,9 @@
     if (printButton) send('bwe_print_request', { bwe_page_path: location.pathname });
     const link = event.target.closest?.('a[href]');
     if (link) {
-      const target = new URL(link.href, location.href);
+      let target;
+      try { target = new URL(link.href, location.href); } catch { return; }
+      target.pathname = target.pathname.replace(/\/index\.html$/, '/');
       if (!link.hasAttribute('download') && target.origin === location.origin && /^\/beforeweeat\/(?:[a-z0-9_-]+\/)*(?:[a-z0-9_-]+\.html)?$/.test(target.pathname) && target.pathname !== location.pathname) {
         send('select_content', {
           content_type: target.pathname.includes('/ninzuubun/') ? 'novel' : 'article',
@@ -180,4 +136,4 @@
       }, 1000);
     });
   });
-})();
+});
