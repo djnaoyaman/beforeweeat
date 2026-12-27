@@ -7,7 +7,7 @@
       "category": "visit",
       "place": "岩手県 雫石町",
       "title": "牛乳の向こうに、牛のくらし。小岩井農場の冬の牛舎見学",
-      "description": "歴史ある上丸牛舎をガイドと巡る冬の特別ツアーです。開催期間は2026年12月1日〜2027年1月17日、通常は各回約45分。2027年1月6日は園の開園が13時に変更されるため、同日のツアー時刻は未確認です。開催日・時間・参加条件は当日も公式案内で確認してください。",
+      "description": "歴史ある上丸牛舎をガイドと巡る冬の特別ツアーです。開催期間は2026年12月1日〜2027年1月17日、通常は各回約45分。2027年1月6日は園の開園が13時に変更されるため、同日のツアー時刻は未確認です。開催日・時間・参加条件は当日も公式案内で確認してください。 冬季は盛岡駅からの直通路線バスが運休。盛岡手づくり村の総合窓口で11:30までに希望を伝えると、12:00の無料片道送迎便を利用できます（12/29〜1/3は運休、帰路は別途手配）。",
       "eligibility": "各回20名、小学生以上800円（長靴レンタル200円）。昼の入園料別途（中学生以上400円、5歳〜小学生150円）。",
       "registration": "当日、まきば園のインフォメーションで先着受付。",
       "official": [
@@ -30,6 +30,10 @@
         {
           "name": "小岩井農場（アクセス）",
           "url": "https://www.koiwaifarm.com/guide/access/"
+        },
+        {
+          "name": "小岩井農場（冬のお迎え便）",
+          "url": "https://www.koiwaifarm.com/news/post-15412/"
         }
       ],
       "times": [
@@ -1033,6 +1037,118 @@
           "start": "14:00",
           "end": "16:00",
           "venue": "品川区役所 第三庁舎6階 講堂"
+        }
+      ]
+    },
+    {
+      "id": "odawara-food-storage-2027-01-29",
+      "region": "kanto",
+      "category": "learn",
+      "place": "神奈川県 小田原市",
+      "title": "冷蔵庫から食品ロスを減らす、小田原の保存講座",
+      "description": "冷蔵庫の収納や食品保存の方法を知り、食材を最後まで使い切るための工夫を学ぶ講演会です。講師は島本美由紀さん。",
+      "eligibility": "定員60名、先着順。参加費は公式本文に記載なし。",
+      "registration": "2027年1月12日（火）8:30から、公式申込フォームなどで受付。",
+      "registrationStatus": "reservation",
+      "official": [
+        {
+          "name": "小田原市（講演会・申込案内）",
+          "url": "https://www.city.odawara.kanagawa.jp/field/envi/refuse/circulation/foodloss/p43447.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-29",
+          "start": "14:00",
+          "end": "15:30",
+          "venue": "UMECO 会議室1〜3（小田原市栄町1丁目1番27号）"
+        }
+      ]
+    },
+    {
+      "id": "yokohama-shiitake-harvest-2027-01-30",
+      "region": "kanto",
+      "category": "learn",
+      "place": "神奈川県 横浜市",
+      "title": "採って終わらない。赤レンガでしいたけを収穫し、菌床を家へ",
+      "description": "市内・永島農園で栽培された菌床しいたけの収穫体験。菌床を持ち帰り、自宅で育つ様子を観察できます。野生きのこの採集ではありません。",
+      "eligibility": "未就学児〜小学生の親子、1組2,200円（税込、申込時決済）。",
+      "registration": "2027年1月5日（火）より募集開始予定、先着順。公式案内を確認。",
+      "registrationStatus": "reservation",
+      "official": [
+        {
+          "name": "横浜市（すくすくファーム 横浜）",
+          "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/nochi/noutaiken/sukusukufarm.html"
+        },
+        {
+          "name": "横浜赤レンガ倉庫（鍋小屋・関連企画）",
+          "url": "https://www.yokohama-akarenga.jp/event/nabe-goya/"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-30",
+          "start": "11:00",
+          "end": "16:00",
+          "venue": "横浜赤レンガ倉庫 イベント広場"
+        },
+        {
+          "date": "2027-01-31",
+          "start": "11:00",
+          "end": "16:00",
+          "venue": "横浜赤レンガ倉庫 イベント広場"
+        }
+      ]
+    },
+    {
+      "id": "taito-food-drive-2027-01-13",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "東京都 台東区",
+      "title": "浅草の生涯学習センターで、食品を次の食卓へ",
+      "description": "家庭で使い切れない食品を持ち寄り、食の支援につなげるフードドライブです。",
+      "eligibility": "未開封・包装に破損なし、常温保存、日本語表示、個別賞味期限の表示があり残り2か月以上。生鮮・冷蔵・冷凍品、酒類・ノンアルコール飲料、介護食・医薬品は不可。",
+      "registration": "公式案内に事前申込の記載なし。受付時間内に持参。",
+      "official": [
+        {
+          "name": "台東区（開催日時・持ち込み条件）",
+          "url": "https://www.city.taito.lg.jp/kurashi/gomi/recyclekatsudo/fooddrive.html"
+        },
+        {
+          "name": "台東区（施設案内）",
+          "url": "https://www.city.taito.lg.jp/kusei/shisetsu/shogaigakushu2/center.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-13",
+          "start": "09:30",
+          "end": "11:45",
+          "venue": "生涯学習センター1階 アトリウム（台東区西浅草3丁目25番16号）"
+        }
+      ]
+    },
+    {
+      "id": "isehara-food-drive-2027-01-23",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "神奈川県 伊勢原市",
+      "title": "眠っている食品と家具を、次の人へ。伊勢原のリサイクルフェア",
+      "description": "修理・清掃された家具を販売するリサイクルフェアと同時に、家庭や職場で余った食品を福祉施設などに届けるフードドライブを開催します。",
+      "eligibility": "未開封・外装に破損なし、常温保存、賞味期限表示ありで残り2か月以上。生鮮・冷凍・冷蔵品、アルコール類（料理酒・みりんなど調味料を除く）は不可。",
+      "registration": "公式案内に事前申込の記載なし。駐車場満車時は歌川公園の臨時駐車場へ案内する場合あり。",
+      "official": [
+        {
+          "name": "伊勢原市（開催日時・持ち込み条件）",
+          "url": "https://www.city.isehara.kanagawa.jp/docs/2023122500157/"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-23",
+          "start": "10:00",
+          "end": "15:00",
+          "venue": "資源リサイクルセンター（伊勢原市下糟屋1280-1）"
         }
       ]
     }
