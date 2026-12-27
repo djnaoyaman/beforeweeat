@@ -41,15 +41,9 @@ nav{max-height:calc(100svh - 136px);max-height:calc(100dvh - 136px);overflow-y:a
 @media(max-width:480px){.homepage-novel-slot .b1-quote .quote-break-medium{display:inline}}
 @media(max-width:350px){.homepage-novel-slot .b1-quote .quote-break-medium{display:none}.homepage-novel-slot .b1-quote .quote-break-small{display:inline}}
 
-</style><!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HBPDX2M5HR"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-HBPDX2M5HR');
-</script>
-<script defer src="/beforeweeat/ga4-events.js"></script>
+</style><link rel="stylesheet" href="/beforeweeat/mina-measure.css">
+<script defer src="/beforeweeat/mina-measure.js"></script>
+<script defer src="/beforeweeat/ga4-events.js?v=mina-1"></script>
 <style id="editorial-type-refinement">
 /* Editorial typography refinement — 2026-11-24.
    Preserves the site's original serif/sans contrast and layout structure. */
@@ -170,4 +164,4 @@ const information={welfare:['アニマルウェルフェアって？','<p>どう
 const dialog=document.querySelector('dialog');let dialogTrigger=null;
 document.querySelectorAll('[data-info]').forEach(button=>button.addEventListener('click',()=>{const content=information[button.dataset.info];dialogTrigger=button;dialog.querySelector('h2').textContent=content[0];dialog.querySelector('.dialog-text').innerHTML=content[1];dialog.showModal();document.dispatchEvent(new CustomEvent('bwe:detail-opened',{detail:{id:button.dataset.info}}));}));
 dialog.querySelectorAll('.close,.done').forEach(button=>button.addEventListener('click',()=>dialog.close()));dialog.addEventListener('close',()=>dialogTrigger?.focus());dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}});
-</script><script src="animal-view.js" defer></script></body></html>
+</script><script src="animal-view.js" defer></script><div data-mina-consent></div></body></html>

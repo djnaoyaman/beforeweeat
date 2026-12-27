@@ -82,6 +82,20 @@ check(new Set(allowedHtml).size === allowedHtml.length && actualPages.length ===
 const docs = new Map(files.filter(file => file.endsWith('.html')).map(file =>
   [file, inspectHtml(fs.readFileSync(path.join(folder, file), 'utf8'))]
 ));
+// Check both the build output and the selectively synchronized public root.
+for (const [file, doc] of docs) {
+  const expected = completeManifest.some(page => page.file === file) ? 1 : 0;
+  const scripts = doc.tags.filter(t => t.name === 'script').map(t => (t.attrs.src || '').split('?')[0]);
+  const loader = '/beforeweeat/mina-measure.js';
+  const bridge = '/beforeweeat/ga4-events.js';
+  for (const src of [loader, bridge]) check(scripts.filter(s => s === src).length === expected, file + ': incorrect count for ' + src);
+  check(!expected || scripts.indexOf(loader) < scripts.indexOf(bridge), file + ': load consent before the event bridge');
+  check(doc.tags.filter(t => Object.hasOwn(t.attrs,'data-mina-consent')).length === expected, file + ': incorrect consent UI count');
+  check(!/googletagmanager\.com|google-analytics\.com|\bgtag\s*\(/i.test(doc.html), file + ': remove inline analytics');
+}
+for (const signal of ['bwe:detail-opened','bwe:animal-revealed']) {
+  check(docs.get('index.html')?.html.includes(signal), 'Missing homepage event ' + signal);
+}
 for (const file of ['index.html','news.html',fieldChangesPage]) {
   const doc = docs.get(file);
   check(Boolean(doc?.tags.some(tag => tag.name === 'p' && Object.hasOwn(tag.attrs, 'data-site-updated'))), file + ': site update placeholder missing');

@@ -26,7 +26,7 @@ import {learningMarkup, hasLearningSheet} from './learning.mjs';
 const project = new URL('.', import.meta.url);
 const dist = new URL('dist/', project);
 fs.mkdirSync(dist,{recursive:true});
-for (const name of [...eventAssets,'field-changes.css','field-changes-front.css','field-calendar-front.css',shopWeekPage,'shop-week.js','shop-week.css','front-practice.css','shop-front-pencil.webp','ga4-events.js','news.css','site-update.js','mina-logo.svg','pork-round-cross-section.jpg','learning.css','reading-routes.css','chapter-directories.css','recipe-finder.css','recipe-finder.js','meat-iron.css','meat-iron-data.json','reading.css','editorial-context.css','directory-animals.css','representative-content.css','priority-editorial.css','reading.js','featured-chapters.css','chapter-search.js','field-finder.js','chapter-cuts.js','front-links.css','pig.jpg','rib.jpg','og.jpg','icon.svg','brand.svg','logo.webp','favicon.png','apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable.png','.nojekyll']){
+for (const name of [...eventAssets,'field-changes.css','field-changes-front.css','field-calendar-front.css',shopWeekPage,'shop-week.js','shop-week.css','front-practice.css','shop-front-pencil.webp','mina-measure.js','mina-measure.css','ga4-events.js','news.css','site-update.js','mina-logo.svg','pork-round-cross-section.jpg','learning.css','reading-routes.css','chapter-directories.css','recipe-finder.css','recipe-finder.js','meat-iron.css','meat-iron-data.json','reading.css','editorial-context.css','directory-animals.css','representative-content.css','priority-editorial.css','reading.js','featured-chapters.css','chapter-search.js','field-finder.js','chapter-cuts.js','front-links.css','pig.jpg','rib.jpg','og.jpg','icon.svg','brand.svg','logo.webp','favicon.png','apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable.png','.nojekyll']){
  const asset=new URL(name,project);
  if(fs.existsSync(asset))fs.copyFileSync(asset,new URL(name,dist));
 }
@@ -80,24 +80,13 @@ function typeset(text){
   return manual ? ruby(manual[1],manual[2]) : escape(part).replace(known,word=>ruby(word,readings[word]));
  }).join('');
 }
+const analyticsAssets = "<link rel=\"stylesheet\" href=\"/beforeweeat/mina-measure.css\">\n<script defer src=\"/beforeweeat/mina-measure.js\"></script>\n<script defer src=\"/beforeweeat/ga4-events.js?v=mina-1\"></script>\n";
+const consentPanel = '<div data-mina-consent></div>';
 function withAnalytics(file, text) {
- if (!file.endsWith('.html') || file === 'top.html') return text;
- const recovery = file === '404.html';
- let additions = '';
- // Preserve existing tags and reading events when templates already contain them.
- if (!/<script\b[^>]*\bsrc=["']https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-HBPDX2M5HR(?:&[^"']*)?["']/i.test(text)) {
-  additions += '<script async' + (recovery ? ' referrerpolicy="no-referrer"' : '') + ' src="https://www.googletagmanager.com/gtag/js?id=G-HBPDX2M5HR"></script>\n';
- }
- if (!/\bgtag\(\s*["']config["']\s*,\s*["']G-HBPDX2M5HR["']/.test(text)) {
-  const options = recovery ? ",{page_location:'" + base + "404.html',page_referrer:''}" : '';
-  additions += "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-HBPDX2M5HR'" + options + ");</script>\n";
- }
- if (!recovery && !/<script\b[^>]*\bsrc=["'][^"']*\/?ga4-events\.js(?:\?[^"']*)?["']/i.test(text)) {
-  additions += '<script defer src="/beforeweeat/ga4-events.js"></script>\n';
- }
- if (!additions) return text;
- if (!/<\/head>/i.test(text)) throw new Error('Missing analytics insertion point: ' + file);
- return text.replace(/<\/head>/i, additions + '</head>');
+ if (!file.endsWith('.html') || file === 'top.html' || file === '404.html') return text;
+ if (text.includes(analyticsAssets) && text.includes(consentPanel)) return text;
+ if (!text.includes('</head>') || !text.includes('</body>')) throw new Error('Missing consent insertion point: ' + file);
+ return text.replace('</head>', analyticsAssets + '</head>').replace('</body>', consentPanel + '</body>');
 }
 const write=(file,text)=>fs.writeFileSync(new URL(file,dist),withAnalytics(file,text));
 const pageLink=(slug,label)=>'<a href="'+slug+'.html">'+typeset(label||bySlug.get(slug).title)+'</a>';
