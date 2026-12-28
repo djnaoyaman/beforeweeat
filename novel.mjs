@@ -73,7 +73,7 @@ function head(title, description, url, scene) {
     + '<meta property="og:image:alt" content="人数分　犬井静。さまざまな器が並ぶ食卓を描いた表紙。">'
     + '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + esc(title) + '">'
     + '<meta name="twitter:description" content="' + esc(description) + '"><meta name="twitter:image" content="' + coverUrl + '">'
-    + fonts + '<link rel="stylesheet" href="../novel-reader.css?v=1"><script src="../novel-reader.js?v=1" defer></script>'
+    + fonts + '<link rel="stylesheet" href="../novel-reader.css?v=2"><script src="../novel-reader.js?v=1" defer></script>'
     + '<script type="application/ld+json">' + encode(structured) + '</script></head>';
 }
 function header(isLanding) {
@@ -98,8 +98,8 @@ function dialog(currentId='') {
     + '<p class="n-dialog-top"><a href="./">表紙と前口上へ</a></p>' + toc(currentId,true) + '</dialog>';
 }
 function footer() {
-  return '<footer class="n-site-footer"><p><a href="../">Before We Eat</a> · 特集小説『人数分』</p><p>犬井静</p>'
-    + '<a href="../mina.html">編者 MINA</a></footer>';
+  return '<footer class="n-site-footer" id="site-footer"><p><a href="../">Before We Eat</a> · 特集小説『人数分』</p><p>犬井静</p>'
+    + '<a href="../mina.html">編者 MINA</a><p class="site-copyright">© 2005–2026 Before We Eat</p></footer>';
 }
 function scripts() {
   return '<script id="novel-navigation" type="application/json">' + encode(navigation) + '</script></body></html>';

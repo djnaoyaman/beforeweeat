@@ -1,3 +1,4 @@
+import {web} from './web-edition.mjs';
 import {readingRouteSearchText} from './reading-routes.mjs';
 import {novelCatalogItem} from './novel.mjs';
 import {welfareGuideSearchText} from './welfare-guides.mjs';
@@ -51,7 +52,7 @@ export function createSearchCatalog({rows, names, groups, plain}) {
     {...novelCatalogItem},
     ...rows.filter(row => row.slug !== 'start').map(row => ({
       title: plain(row.title), label: names[row.group], url: row.slug + '.html',
-      text: articleSearchText(row, {plain, titles})
+      text: web[row.slug]?.search ?? articleSearchText(row, {plain, titles})
     })),
     ...groups.flatMap(group => group.entries.map(entry => ({
       title: entry.title, label: '第' + entry.number + '項　' + entry.context,
