@@ -1,0 +1,65 @@
+{
+  "version": "2.1.0",
+  "site_url": "https://djnaoyaman.github.io/beforeweeat/",
+  "source_mode": "generated",
+  "public_root": ".",
+  "analytics_mode": "consent",
+  "loader": "mina-measure.js",
+  "exclude": [
+    "tests",
+    "tools",
+    "scripts"
+  ],
+  "required_files": [
+    "index.html",
+    "sitemap.xml",
+    "robots.txt",
+    "mina-measure.js",
+    "news.html",
+    "ninzuubun/index.html",
+    "start.html",
+    "novel-reader.js",
+    "mina-measure.css",
+    "ga4-events.js"
+  ],
+  "required_repo_files": [
+    "tests/measurement.test.mjs",
+    "build.mjs",
+    "verify.mjs",
+    "publication.mjs",
+    "novel.mjs",
+    "news.mjs",
+    "worksheet-requirements.txt"
+  ],
+  "live_samples": [
+    "mina-measure.js",
+    "news.html",
+    "ninzuubun/index.html",
+    "start.html",
+    "novel-reader.js",
+    "mina-measure.css",
+    "ga4-events.js"
+  ],
+  "samples": [
+    "news.html",
+    "ninzuubun/index.html",
+    "start.html"
+  ],
+  "interaction": "toggle",
+  "selector": "button.motion",
+  "source": [
+    "articles.txt",
+    "articles-v2.txt",
+    "data/",
+    "publication.mjs",
+    "novel.mjs",
+    "news.mjs",
+    "build.mjs"
+  ],
+  "build_commands": [
+    [
+      "node",
+      "build.mjs"
+    ]
+  ]
+}
