@@ -18,8 +18,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 4
         with:
-          fetch-depth: 0
+          # Synthetic PR merge parents or the previous main commit. production.py verifies both.
+          fetch-depth: 2
           persist-credentials: false
       - name: Confirm the exact live base and detect competing changes
         env:
