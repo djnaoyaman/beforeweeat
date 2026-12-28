@@ -56,6 +56,12 @@ with sync_playwright() as pw:
             url=prefix+quote(p.removesuffix('index.html') if Path(p).name=='index.html' else p)
             response=page.goto(url,wait_until='load',timeout=20000)
             assert response and response.ok,(p,response)
+            if p=='top.html':
+                from risk import Page
+                legacy=Page((root/p).read_text())
+                assert legacy.private() and legacy.canon==[prefix]
+                page.wait_for_url(prefix,wait_until='load',timeout=8000)
+                assert page.locator('button.motion').count()
             if p=='index.html':controls(page)
             assert page.title().strip() and page.locator('body').count(),p
             if p=='index.html' or p in cfg['samples']:
