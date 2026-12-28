@@ -1,9 +1,10 @@
+import {textEdition,web,webArticle,typography,featureSlot,novelStyles} from './web-edition.mjs';
 import {decorateFieldChangesHome,fieldChangesPage} from './field-changes-front.mjs';
 import {eventsManifest,eventAssets,renderEventsPage} from './events.mjs';
 import {decorateFieldCalendarHome} from './field-calendar-front.mjs';
 import {decorateShopWeekHome, shopWeekPage} from './shop-week-front.mjs';
 import {chapterDirectory} from './chapter-directories.mjs';
-import {renderNovel, novelManifest, novelBanner, novelBannerStyle} from './novel.mjs';
+import {renderNovel, novelManifest} from './novel.mjs';
 import {readingRouteContextMarkup} from './reading-routes.mjs';
 import {remainingOnward} from './remaining-onward.mjs';
 import {plateRelated} from './recipe-reading-routes.mjs';
@@ -118,7 +119,7 @@ function extra(row){
 const featuredLabels = {start:'すべての目次', cooking:'料理', 'field-cases':'現場の事例', cuts:'部位図鑑'};
 const chapterFonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&amp;family=Noto+Sans+JP:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400;500;600&amp;display=swap">';
 const readerOptions = '<div class="reader-options" aria-label="読み方"><button type="button" data-ruby aria-pressed="true">ふりがな</button><button type="button" data-size aria-pressed="false">大きな文字</button></div>';
-const footer = '<footer><a href="start.html">すべての目次</a><a href="mina.html">編者 MINA</a><a href="corrections.html">更新・訂正</a></footer>';
+const footer = '<footer id="site-footer"><a href="start.html">すべての目次</a><a href="mina.html">編者 MINA</a><a href="corrections.html">更新・訂正</a><p class="site-copyright">© 2005–2026 Before We Eat</p></footer>';
 
 function featuredBody(row) {
  const helpers = {rows, typeset, pageLink, hasAsset};
@@ -166,7 +167,7 @@ for(const r of rows){
  const refsHtml=priority?'':welfare?welfareGuideSources(r.slug,{typeset}):safety?cookingSafetySources(r.slug,{typeset}):refs.length?'<details class="references"><summary>'+sourceLabel+'</summary><ul>'+refs.map(([label,url])=>'<li><a href="'+escape(url)+'">'+escape(label)+'</a></li>').join('')+'</ul></details>':'';
  if(Object.hasOwn(featuredLabels,r.slug)){
   const scripts={start:['chapter-search.js'], 'field-cases':['chapter-search.js','field-finder.js'], cuts:['chapter-cuts.js'], cooking:['recipe-finder.js']};
-  const headAssets=chapterFonts+'<link rel="stylesheet" href="reading.css?v=4"><link rel="stylesheet" href="featured-chapters.css'+(r.slug==='start'?'?v=renewal1':'')+'">'+(r.slug==='field-cases'?'<link rel="stylesheet" href="representative-content.css?v=1">':'')+'<script src="reading.js?v=2" defer></script>'
+  const headAssets=chapterFonts+'<link rel="stylesheet" href="reading.css?v=5"><link rel="stylesheet" href="featured-chapters.css'+(r.slug==='start'?'?v=renewal1':'')+'">'+(r.slug==='field-cases'?'<link rel="stylesheet" href="representative-content.css?v=1">':'')+'<script src="reading.js?v=2" defer></script>'
    +directoryStyles+(r.slug==='cooking'?'<link rel="stylesheet" href="recipe-finder.css?v=1">':'')
    +scripts[r.slug].map(src=>'<script src="'+src+(r.slug==='start'||(r.slug==='field-cases'&&src==='field-finder.js')?'?v=renewal1':'')+'" defer></script>').join('');
   write(page,'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(title)+'</title>'
@@ -174,14 +175,14 @@ for(const r of rows){
    +chapterHeader(pageLink)+'<main id="main" class="contents"><article class="chapter-page">'+featuredBody(r)+refsHtml+'</article>'+readerOptions+'</main>'+footer+'</body></html>');
   continue;
  }
- write(page,'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(title)+'</title>'+meta(title,r.ingredients ? r.title+'の材料と作り方。2人分。' : metadataLead,page,r.art || (r.slug==='bbq-ribs'&&hasAsset('runway-rib.webp')?'runway-rib.webp':'og.jpg'),true)+'<link rel="stylesheet" href="reading.css?v=4"><link rel="stylesheet" href="editorial-context.css">'+extraStyles+ironStyles+learningStyles+routeStyles+directoryStyles+'<script src="reading.js'+(r.slug==='field-cases'?'?v=2':'')+'" defer></script></head><body'+(hasLearningSheet(r.slug)?' class="worksheet-page"':'')+'><a class="skip" href="#main">本文へ</a><header class="site-head"><a class="brand" href="./"><img src="logo.webp" alt="Before We Eat" width="2172" height="724"></a><a href="start.html">すべての目次</a></header>'+menu+'<main id="main"><div class="reader-options" aria-label="読み方"><button type="button" data-ruby aria-pressed="true">ふりがな</button><button type="button" data-size aria-pressed="false">大きな文字</button></div><article><div class="rubric">'+typeset(caseLabels[r.slug]||names[r.group])+'</div><h1>'+typeset(r.title)+'</h1>'+(priority?'<p class="lead">'+priority.lead+'</p>':welfare?welfareGuideLead(r.slug,{typeset}):r.lead?'<p class="lead">'+typeset(r.lead)+'</p>':'')+feature(r)+bodyHtml+priorityFoodMarkup({r,typeset,pageLink})+readerEdition+ironHtml+refsHtml+(check?factCheck(check,typeset):'')+'</article>'+readerAside+'</main><footer><a href="start.html">すべての目次</a><a href="mina.html">編者 MINA</a><a href="corrections.html">更新・訂正</a></footer></body></html>');
+ write(page,'<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escape(title)+'</title>'+meta(title,r.ingredients ? r.title+'の材料と作り方。2人分。' : (web[r.slug]?.description ?? metadataLead),page,r.art || (r.slug==='bbq-ribs'&&hasAsset('runway-rib.webp')?'runway-rib.webp':'og.jpg'),true)+'<link rel="stylesheet" href="reading.css?v=5"><link rel="stylesheet" href="editorial-context.css">'+extraStyles+ironStyles+learningStyles+routeStyles+directoryStyles+'<script src="reading.js'+(r.slug==='field-cases'?'?v=2':'')+'" defer></script></head><body'+(hasLearningSheet(r.slug)?' class="worksheet-page"':'')+'><a class="skip" href="#main">本文へ</a><header class="site-head"><a class="brand" href="./"><img src="logo.webp" alt="Before We Eat" width="2172" height="724"></a><a href="start.html">すべての目次</a></header>'+menu+'<main id="main"><div class="reader-options" aria-label="読み方"><button type="button" data-ruby aria-pressed="true">ふりがな</button><button type="button" data-size aria-pressed="false">大きな文字</button></div><article><div class="rubric">'+typeset(caseLabels[r.slug]||names[r.group])+'</div><h1>'+typeset(r.title)+'</h1>'+webArticle(r.slug,(priority?'<p class="lead">'+priority.lead+'</p>':welfare?welfareGuideLead(r.slug,{typeset}):r.lead?'<p class="lead">'+typeset(r.lead)+'</p>':'')+feature(r)+bodyHtml+priorityFoodMarkup({r,typeset,pageLink})+readerEdition+ironHtml+refsHtml+(check?factCheck(check,typeset):''))+'</article>'+readerAside+'</main><footer id="site-footer"><a href="start.html">すべての目次</a><a href="mina.html">編者 MINA</a><a href="corrections.html">更新・訂正</a><p class="site-copyright">© 2005–2026 Before We Eat</p></footer></body></html>');
 }
 renderNovel({dist,write});
 renderNewsPage({meta,write});
 renderEventsPage({meta,write});
 write(fieldChangesPage,fs.readFileSync(new URL(fieldChangesPage,project),'utf8'));
 let top=fs.readFileSync(new URL('top.template',project),'utf8').replace(/<meta name="description"[^>]*>/gi,'');
-top=top.replace('</head>',meta('Before We Eat｜ちゃんと「いただきます」。',description,'')+'<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="front-links.css"></head>')
+top=top.replace('</head>',meta('Before We Eat｜ちゃんと「いただきます」。',description,'')+'<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="stylesheet" href="front-links.css?v=2"></head>')
 .replace('トップページ・HTMLサンプル','編者 MINA')
 .replace(/<span>X 000[^<]*<\/span>/,'$&')
 .replace('</header>','</header><div class="school-entry"><a href="lessons.html">先生・保護者の方へ</a><a href="start.html">すべての目次</a></div>')
@@ -201,11 +202,14 @@ top=top
  .replace('私は、お肉を食べます。<br>だからこそ、どうぶつが生きている間の<br><ruby>苦<rt>くる</rt></ruby>しみを、ひとつでも減らしたい。','私はお肉が好きです。おいしく食べながら、食卓に届く前のどうぶつのくらしも知っていたい。生きている間に減らせる<ruby>苦<rt>くる</rt></ruby>しみがあるなら、そのことも考えたいと思います。')
  .replace('そして、食卓に届いたお肉は、<br>その部位に合った、とびきりおいしい食べ方で。',typeset('食を通じて、<動物福祉:どうぶつふくし>（アニマルウェルフェア）への<理解:りかい>と行動を広げる。日々の買い物や食事の<選択:せんたく>につながるきっかけを届けます。')+'<a class="intro-essay" href="mina.html">MINAの手紙を読む</a>')
  .replace('アニマルウェルフェアって？<span>＋</span></button>','アニマルウェルフェアって？<span>＋</span></button><a class="outline field-link" href="field-cases.html">畜産の現場で報告された事例</a>')
- .replace('<footer><a href="#top">Before We Eat</a>','<footer><a class="footer-brand" href="#top"><img src="logo.webp" alt="Before We Eat" width="2172" height="724"></a>')
+ .replace('<footer><a href="#top">Before We Eat</a>','<footer id="site-footer"><a class="footer-brand" href="#top"><img src="logo.webp" alt="Before We Eat" width="2172" height="724"></a>')
  .replace('</body>','<script src="animal-view.js" defer></script></body>');
 top=top
- .replace('</head>','<style>'+novelBannerStyle+'</style></head>')
- .replace('<section class="first-routes"',novelBanner()+'<section class="first-routes"')
+ .replace('</head>', () => novelStyles + analyticsAssets + typography + '</head>')
+ .replace('</body>',consentPanel + '</body>')
+ .replace('© Before We Eat','© 2005–2026 Before We Eat')
+ .replace('<span>編者 MINA</span>','<span>編者 <a class="footer-author-link" href="mina.html">MINA</a></span>')
+ .replace('</main>', () => featureSlot + '</main>')
  .replace('動きをひかえめにする</button>','動きをひかえめにする</button><a href="ninzuubun/">特集小説「人数分」</a>');
 write('index.html',decorateFieldChangesHome(decorateFieldCalendarHome(decorateShopWeekHome(decorateNewsHome(top)))));
 write('top.html','<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=./"><link rel="canonical" href="'+base+'"><title>Before We Eat トップへ</title></head><body><p><a href="./">Before We Eat のトップページへ</a></p></body></html>\n');
@@ -223,7 +227,7 @@ const urls=['',...rows.map(r=>r.slug+'.html'),...novelManifest.map(page=>page.ur
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(p=>'<url><loc>'+base+p+'</loc></url>').join('')+'</urlset>');
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n');
 write('llms.txt','# Before We Eat\n\n> 肉をおいしく食べることから、動物のくらしを考える食育サイト。\n\n'+['animals','cuts','cooking','shopping','lessons','sources'].map(slug=>'- ['+plain(bySlug.get(slug).title)+']('+base+slug+'.html)').join('\n')+'\n');
-write('llms-full.txt','# Before We Eat\n\n'+rows.map(r=>'## '+plain(r.title)+'\n'+base+r.slug+'.html\n\n'+plain(r.lead)+'\n'+(r.ingredients ? [r.ingredients,...r.steps].join('\n') : plain(r.body))+'\n'+r.refs.map(k=>sources[k].join(' ')).join('\n')).join('\n\n'));
+write('llms-full.txt','# Before We Eat\n\n'+rows.map(r=>'## '+plain(r.title)+'\n'+base+r.slug+'.html\n\n'+textEdition(r,plain)+'\n'+r.refs.map(k=>sources[k].join(' ')).join('\n')).join('\n\n'));
 const caseManuscript = [];
 function addCase(heading,body,refs,check){
  const citations=refs.map(([label,url])=>'- ['+label+']('+url+')').join('\n');

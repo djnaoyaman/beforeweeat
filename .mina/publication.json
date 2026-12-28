@@ -29,7 +29,9 @@
     "publication.mjs",
     "novel.mjs",
     "news.mjs",
-    "worksheet-requirements.txt"
+    "worksheet-requirements.txt",
+    "web-edition.mjs",
+    "search-catalog.mjs"
   ],
   "live_samples": [
     "mina-measure.js",
@@ -54,7 +56,9 @@
     "publication.mjs",
     "novel.mjs",
     "news.mjs",
-    "build.mjs"
+    "build.mjs",
+    "web-edition.mjs",
+    "search-catalog.mjs"
   ],
   "build_commands": [
     [

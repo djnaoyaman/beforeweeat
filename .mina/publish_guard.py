@@ -116,14 +116,6 @@ def rebuild(config,head):
     def compare_output(files):
         changed=sorted(k for k,v in files.items() if not Path(k).is_file() or hashlib.sha256(Path(k).read_bytes()).hexdigest()!=v)
         missing=sorted(k for k in files_at_head if k.endswith('.html') and k not in files)
-        if changed:
-            import os
-            print('Generated file differences:',len(changed),flush=True)
-            for path in list(dict.fromkeys(changed[:3]+changed[-3:]+['index.html','ninzuubun/index.html','news.html'])):
-                if path not in changed or not path.endswith('.html') or not Path(path).exists():continue
-                a,b=Path(path).read_text(),(work/'dist'/path).read_text()
-                offset=next((i for i,(x,y) in enumerate(zip(a,b)) if x!=y),min(len(a),len(b)))
-                print('First difference:',path,len(a),len(b),offset,repr(a[max(0,offset-50):offset+140]),repr(b[max(0,offset-50):offset+140]),flush=True)
         if changed or missing:raise ValueError(f"non-reproducible build: changed={changed[:20]} missing={missing[:20]}")
     files_at_head=files(head)
     prior=None
