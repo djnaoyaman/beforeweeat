@@ -770,7 +770,7 @@
       "registration": "当日、会場へ持参",
       "official": [
         {
-          "name": "墨田区",
+          "name": "墨田区（現在の実施予定・月替り）",
           "url": "https://www.city.sumida.lg.jp/kurashi/gomi_recycle/3r_torikumi/3r_jissen/fd_schedule.html"
         }
       ],
@@ -1279,6 +1279,36 @@
           "start": "10:00",
           "end": "15:00",
           "venue": "赤羽会館4階（北区赤羽南1-13-1）"
+        }
+      ]
+    },
+    {
+      "id": "sumida-food-drive-2027-01",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "東京都 墨田区",
+      "title": "1月の公園で、家庭の余った食品を寄付する",
+      "description": "使いきれない食品をフードバンクなどを通じ、必要とする人に届けます。1月は文花宮前橋公園と若宮公園の2会場。古着や金属製調理器具の回収は別の取組です。",
+      "eligibility": "未開封・常温保存でき、賞味期限まで1か月以上の食品。包装破損、生鮮・冷蔵・冷凍品、酒類、医療用経口栄養剤、サプリメント、食品以外は不可。",
+      "registration": "受付時間内に当日の会場へ持参。",
+      "official": [
+        {
+          "name": "墨田区（現在の実施予定・月替り）",
+          "url": "https://www.city.sumida.lg.jp/kurashi/gomi_recycle/3r_torikumi/3r_jissen/fd_schedule.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-16",
+          "start": "09:00",
+          "end": "14:00",
+          "venue": "文花宮前橋公園（文花1-32-11）"
+        },
+        {
+          "date": "2027-01-23",
+          "start": "09:00",
+          "end": "14:00",
+          "venue": "若宮公園（本所2-2-19）"
         }
       ]
     }
