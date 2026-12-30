@@ -1311,6 +1311,58 @@
           "venue": "若宮公園（本所2-2-19）"
         }
       ]
+    },
+    {
+      "id": "ichikawa-station-food-drive-2027-01-17",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "千葉県 市川市",
+      "title": "駅で、缶詰ひとつを次の食卓へ。JR市川駅のフードドライブ",
+      "description": "JR市川駅が主催する当日限定の食品寄付受付。1点から受け付け、フリースタイル市川が必要とする人への支援につなげます。",
+      "eligibility": "未開封・常温保存、日本語表示、賞味期限2027年2月17日以降。米は2025年産または2026年産。生鮮・冷蔵・冷凍品、アルコール飲料、開封済みは不可。",
+      "registration": "公式案内に事前申込の記載なし。受付時間内に持参。",
+      "official": [
+        {
+          "name": "フリースタイル市川（JR市川駅主催・開催案内）",
+          "url": "https://fs-ichikawa.org/fooddrive_20270117/"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-17",
+          "start": "10:00",
+          "end": "13:00",
+          "venue": "JR市川駅 中央改札付近"
+        }
+      ]
+    },
+    {
+      "id": "kawaguchi-environment-forum-food-drive-2027-01-16",
+      "region": "kanto",
+      "category": "food-drive",
+      "place": "埼玉県 川口市",
+      "title": "川口の環境フォーラムで、家庭に余った食品を寄付する",
+      "description": "環境フォーラムの会場で食品を受け付けます。フォーラムの講演は定員に達し、申込受付終了。食品寄付はフォーラム未申込の方も可能です。",
+      "eligibility": "未開封で常温保存でき、賞味期限が明記されていて1か月以上残っている食品。中身が漏れているもの、生鮮・冷蔵・冷凍品は不可。",
+      "registration": "食品寄付のみならフォーラムへの事前申込は不要。受付時間内に持参。",
+      "official": [
+        {
+          "name": "川口市（寄付の日時・食品の条件）",
+          "url": "https://www.city.kawaguchi.lg.jp/soshiki/01100/040/1/49884.html"
+        },
+        {
+          "name": "川口市（フォーラム・寄付のみも受付）",
+          "url": "https://www.city.kawaguchi.lg.jp/soshiki/01100/010/7_1/forum/40087.html"
+        }
+      ],
+      "times": [
+        {
+          "date": "2027-01-16",
+          "start": "13:30",
+          "end": "15:45",
+          "venue": "川口市役所第二本庁舎6階2601会議室（青木2-1-1）"
+        }
+      ]
     }
   ]
 }
